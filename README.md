@@ -49,7 +49,10 @@ installer would touch, without writing anything.
   requirements with a traceability matrix → tech spec with ADRs and a stack playbook → a stepwise
   plan → review.
 - **You decide** the size, architecture and practices at setup, and approve each phase at its gate. No
-  code is written before the plan — or the small track's page — is approved.
+  code is written before the plan — or the small track's page — is approved, except a walking skeleton
+  once you approve the stack and architecture.
+- **Lean specs**: each fact written once, detail only where an implementer would otherwise guess wrong,
+  and only for the release being built — no stack or code detail in the spec.
 - **A small track** for a script or a one-job tool: one page, one approval.
 - **Living specs**: a later feature is a change folder, merged into the specs when you accept it.
 - **One agent, or a lead and a coder** that work together through files.
