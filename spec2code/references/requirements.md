@@ -132,9 +132,8 @@ and portability · Cost — and any quality the product needs that this list doe
 ```markdown
 ### NFR-NNN — <category>: <short title>
 Source: product spec file and item, or the constraint it comes from
-Priority: Must | Should | Could · Status: proposed | approved | retired
-
-**Statement.** The quality required, in one sentence.
+Priority: Must | Should | Could — because <what goes wrong, for whom, if it is missed>
+Status: proposed | approved | retired
 
 **Target.** As a scenario: under <environment>, when <stimulus> from <source> reaches <part of the
 system>, it shall <response>, measured as <number, unit, condition>.
@@ -144,12 +143,10 @@ system>, it shall <response>, measured as <number, unit, condition>.
 **Verification.** test | evaluation | probe | exercise | structural check | dedicated plan | not
 verified — see below.
 
-**Consequence if missed.** What actually goes wrong for whom. If you cannot name one, this is not a
-requirement; delete it.
-
 **Known defect.** Only while one exists, as for a functional requirement.
 ```
 
+**An NFR whose priority cannot name what goes wrong if it is missed is not a requirement**; delete it.
 **An NFR without a number and a measurement method is not an NFR.** It is a wish, and it will be
 declared met by whoever is asked. Convert or delete:
 
@@ -195,10 +192,10 @@ requirement to another step. From CH-002 on, each change keeps the same table fo
 or modifies in its own delta file, and merges those rows here at close.
 
 ```markdown
-| ID | Requirement | Priority | Tech spec | Components | Plan step |
-|---|---|---|---|---|---|
-| FR-001 | Customer can place an order | Must | docs/specs/03-tech/flows/FL-01-place-order.md | OrderService | CH-001/S-04 |
-| NFR-003 | p95 ≤ 300 ms @ 50 rps | Must | docs/specs/03-tech/performance.md | search query, index IX_… | CH-001/S-09 |
+| ID | Requirement | Priority | Tech spec | Plan step |
+|---|---|---|---|---|
+| FR-001 | Customer can place an order | Must | docs/specs/03-tech/flows/FL-01-place-order.md | CH-001/S-04 |
+| NFR-003 | p95 ≤ 300 ms @ 50 rps | Must | docs/specs/03-tech/quality.md | CH-001/S-09 |
 ```
 
 The plan-step cell links to everything after planning — the step's status, its result, and by its id
@@ -209,8 +206,8 @@ What the matrix is *for* — read it, do not just maintain it:
 
 - **A `Must` with no plan step is unimplemented.** The single most valuable thing this table tells you,
   and it is invisible in prose.
-- **A requirement with no component is unassigned** — nothing owns it.
-- **A component satisfying no requirement is scope creep**, and worth asking about.
+- **A requirement with no tech spec entry is undesigned** — nothing in the design serves it.
+- **A tech spec file no row points to is scope creep**, or a missing requirement — worth asking about.
 - **A plan step citing no requirement is work nobody asked for.**
 
 Each fact lives in one place. Copies drift, and a drifted coverage matrix is worse than none because it
@@ -225,7 +222,10 @@ the code looks like.
 - Every product-spec capability maps to at least one FR, and every FR traces back to one.
 - Every FR has a testable statement, one to three acceptance criteria, a stated failure behaviour, and
   a verification mechanism.
-- Every NFR has a target number, a measurement method, a verification approach and a named consequence.
+- Every NFR has a target number, a measurement method, a verification approach, and a priority with
+  its reason.
+- `Must` is what release 1 cannot ship without. If more than about 70% of the requirements are `Must`,
+  propose a cut — which to move to a later release, and why — before the gate.
 - The security level is chosen and the applicable security requirements are listed.
 - Every NFR category is either populated or explicitly marked not applicable.
 - NFR conflicts are named with a decided winner, and the architecturally significant NFRs are flagged.

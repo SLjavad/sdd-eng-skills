@@ -4,10 +4,7 @@ Read when the project's architecture ADR chose a modular monolith, when a monoli
 modules, or when a module is about to become a service. It adds the rules between modules; inside a
 module, its own style applies (`references/architecture/clean.md` or
 `references/architecture/vertical-slice.md`), and `references/principles/design.md` applies throughout.
-
-A modular monolith is one deployable unit made of modules with hard boundaries: each module owns its
-behaviour and its data, and the others reach it only through its public contract. The boundaries are
-the same as a service's; only the deployment is shared.
+The boundaries are the same as a service's; only the deployment is shared.
 
 ## Contents
 - When it fits
@@ -25,18 +22,15 @@ the same as a service's; only the deployment is shared.
 
 ## When it fits
 
-- **The default for a system with several business areas.** It gives the boundaries of services
-  without the cost of distribution — network failures, distributed tracing, independent deployment
-  pipelines, data spread across stores.
-- **Monolith first** (Fowler): boundaries are hard to get right up front, and moving them inside one
-  codebase is far cheaper than across services. Splitting a module out later works only where the
-  module boundaries were kept.
+- **The default for a system with several business areas**: the boundaries of services without the
+  cost of distribution. Boundaries are hard to get right up front, and moving them inside one codebase
+  is far cheaper than across services; splitting a module out later works only where they were kept.
 - **Microservices instead**, only for a present, stated need — independent deployment by separate
   teams, very different scaling or availability, a separate technology
-  (`references/architecture/microservices.md`). A team that cannot keep a monolith modular will
-  build a distributed big ball of mud instead (Brown).
-- **A single small area** with one team and one model does not need modules; one well-organised
-  application is enough.
+  (`references/architecture/microservices.md`). Modules that are not kept apart in one process
+  become a distributed big ball of mud when split.
+- **A single small area** with one model does not need modules; one well-organised application is
+  enough.
 
 ## What a module is
 
@@ -54,8 +48,7 @@ the same as a service's; only the deployment is shared.
 
 - **A module exposes a small contract and nothing else**: the commands it accepts, the queries it
   answers, the integration events it publishes, and the plain data types they carry.
-- **Everything else is internal**, by the language's own visibility mechanism wherever it has one —
-  internal types, unexported names, separate packages that only expose the contract.
+- **Everything else is internal**, by the language's own visibility mechanism wherever it has one.
 - **The contract is not the domain model.** Contract types are plain data designed for other modules;
   a contract that returns the module's entities lets every caller depend on its internals.
 - **Other modules reference only the contract** — never the domain, the handlers or the persistence of
@@ -82,8 +75,8 @@ the same as a service's; only the deployment is shared.
 - **A module may query another synchronously, through its contract** —
   `Catalogue.getProductSummary(id)` — because a query changes nothing: if it fails, the caller retries
   or fails the request, and nothing is left half done.
-- **Mind the coupling it still creates**: the caller now depends on the other module being up and
-  fast. For data read constantly, keep a local copy updated by the owner's events instead.
+- **For data read constantly**, keep a local copy updated by the owner's events instead of coupling the
+  caller to the other module being up and fast.
 - **Never a query that changes state** — a "get" that also records or reserves is a command and
   follows the rules below.
 

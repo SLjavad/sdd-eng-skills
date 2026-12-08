@@ -191,7 +191,6 @@ Verdict: changes-requested | answered · Reviewed: <commit> · Verification re-r
 
 ```markdown
 # Board
-Updated: YYYY-MM-DD HH:MM UTC by the lead
 
 ## Active
 - CH-007 — <title> — docs/changes/CH-007-<slug>/plan/README.md
@@ -203,6 +202,8 @@ Updated: YYYY-MM-DD HH:MM UTC by the lead
 - CH-007/S-04 — escalated: <the open finding, in one line>
 ```
 
-No task status here — the step status holds it. A change leaves "Active" when it is archived, a small
+A short status, never a history or a narrative: one line per item, removed when it is done or
+answered. Git log is the history, and each decision lives in its own file. No task status here — the
+step status holds it. A change leaves "Active" when it is archived, a small
 change when its step is `done`. Cite tasks by id, never by folder path: a change's folder moves when it
 is archived.

@@ -85,7 +85,7 @@ FR-011: "Basket hold" → "Reserved basket"
 
 - **MODIFIED restates the whole item**, so merging means replacing, not patching.
 - **The same four sections work for every kind of item** — capabilities and journeys, glossary terms,
-  flows, rules, aggregates, tables, contracts, components.
+  flows, rules, aggregates, tables, contracts.
 - **Each delta file keeps its own small traceability table** for the items it adds or modifies; the
   tech-spec deltas and the plan fill it in, and it is merged into the living matrix at close.
 - **From CH-002 on, nothing this change adds or modifies is written to `docs/specs/` while it is

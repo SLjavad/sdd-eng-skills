@@ -3,8 +3,9 @@
 How to shape a change so it is correct, testable, and hard to get silently wrong. Read before
 designing anything beyond a local change, and before reviewing a design.
 
-Design by the fixed set of principles in `SKILL.md` and no others. SOLID is below, as decisions with the
-signals a review looks for; DRY and KISS/YAGNI are what "Balance" enforces.
+Design by the principles that decide, in `SKILL.md`; any other may inform a design, never override them
+or add abstraction on its own. SOLID is below, as decisions with the signals a review looks for; DRY
+and KISS/YAGNI are what "Balance" enforces.
 
 ## Contents
 - The dependency rule
@@ -41,11 +42,10 @@ choose.
 
 ## SOLID, as decisions rather than definitions
 
-- **Single responsibility — one reason to change.** Name the change that would force you to edit this
-  class. If you can name two unrelated ones ("the tax rules moved" and "the client contract moved"),
-  split along that line. Split by *reason to change*, never by line count. Signals: the file changes in
-  history for unrelated reasons; a long list of injected dependencies or props; one unit that fetches,
-  decides and renders.
+- **Single responsibility — one reason to change.** If you can name two unrelated changes that would
+  force an edit ("the tax rules moved" and "the client contract moved"), split along that line —
+  never by line count. Signals: the file changes in history for unrelated reasons; a long list of
+  injected dependencies or props; one unit that fetches, decides and renders.
 - **Open/closed — extend at the seam you already have.** If adding the fourth variant means editing
   the same three `switch` statements, the variance wants a type. If it is the *second* variant, a
   branch is still cheaper than a hierarchy. Do not build the seam before the second case.
@@ -55,19 +55,16 @@ choose.
   (`references/patterns/code.md` "Composition, interfaces and inheritance").
 - **Interface segregation — no consumer should depend on members it never calls.** A twelve-member
   interface where each caller uses two is four interfaces wearing one name; implementers stubbing
-  members is the signal. This matters most for test doubles and for reading: a narrow port tells you
-  what the collaborator is *for*.
-- **Dependency inversion — depend on abstractions you own.** Wrapping a stable library in your own
-  interface for purity's sake is cost with no benefit; wrapping the thing that will change, or that
-  you must fake to test, is the whole point. Decide by "will this change independently of me", not
-  by category. Signal: domain or application code constructing database, HTTP, clock or environment
-  objects, or UI components calling API clients directly.
+  members is the signal.
+- **Dependency inversion — depend on abstractions you own.** Wrap what will change independently of
+  you, or what you must fake to test — never a stable library for purity's sake. Signal: domain or
+  application code constructing database, HTTP, clock or environment objects, or UI components
+  calling API clients directly.
 
 ## Rich domain model
 
-Domain entities are rich: they own their rules and their state changes. An entity that is a bag of
-getters and setters, with its rules spread across services, handlers and controllers, is the anemic
-model — it pays the full cost of a domain model and gets none of the benefit, and it is the shape an
+Domain entities are rich: they own their rules and their state changes. The anemic model — a bag of
+getters and setters, its rules spread across services, handlers and controllers — is the shape an
 agent produces by default. In new code, treat it as a defect. In a module already built that way,
 new code follows the module's shape, and moving it to rich entities is a proposal (`SKILL.md`
 "Implement").
@@ -214,6 +211,11 @@ is not a need.
   why".
 - Leave a chain of one-line helpers between the entry point and the code that actually decides.
 - Introduce a layer whose only job is forwarding.
+- Design finer than the decision needs. Coarse by default: an interface per topic its consumers use,
+  not per operation; a design document names the parts that carry a decision and leaves records,
+  results, helpers, mappers and loaders to the code.
+- Optimize before there is data. Without a stated target, write the metric and the threshold that
+  would trigger the work, and build the simple version.
 
 **Too little.** Do not:
 
@@ -226,9 +228,9 @@ is not a need.
 
 **The entry-point test, for both directions.** Open the entry point as if you had never seen it and
 read downwards. If you can state what it does and what it returns without descending past one level
-of helper, the
-decomposition is right. Four hops to find the decision means over-fragmented — even when every method
-is small, pure and well named. Five unrelated things to hold at once means under-decomposed.
+of helper, the decomposition is right. Four hops to find the decision means over-fragmented — even
+when every method is small, pure and well named. Five unrelated things to hold at once means
+under-decomposed.
 
 Two callers is not duplication worth an abstraction. Three similar blocks usually are. A helper with
 one caller earns its place only by naming a concept the call site cannot express.

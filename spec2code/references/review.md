@@ -36,13 +36,13 @@ will trust it.
 
 Then, in order:
 
-1. **Requirement coverage — start at the matrix, not the code.** Every `Must` with no plan step or no
-   component is a finding before you have opened a single source file — the cheapest finding you will
+1. **Requirement coverage — start at the matrix, not the code.** Every `Must` with no tech spec entry or
+   no plan step is a finding before you have opened a single source file — the cheapest finding you will
    ever raise. Then follow each plan step to its result — the step's *Result*, or in multi-agent mode
    the task's report — and check the claim: a step marked `done` whose acceptance criteria are not
    actually met is worse than one still open.
-2. **Spec conformance.** Does what was built match the files it claims to implement? Are all the
-   inventory's components present, with the responsibilities described?
+2. **Spec conformance.** Does what was built match the files it claims to implement — the aggregates,
+   tables and contracts as specified?
 3. **Requirement verification, FR and NFR** — see below. The part most often skipped, and the part where
    a confident "verified" is most often unearned.
 4. **Failure paths.** Every step of every flow — is the failure behaviour the spec specified actually
@@ -90,7 +90,7 @@ unverified, never as met.
   verified".
 
 A requirement whose criteria were checked and **missed** is a finding at the severity its consequence
-deserves — for an NFR, read the `Consequence if missed` field it already carries rather than guessing.
+deserves — for an NFR, read the reason its priority already carries rather than guessing.
 
 ## Spec defects are findings too
 

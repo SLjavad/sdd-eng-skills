@@ -34,13 +34,12 @@ these lenses too, after checking the code against the spec.
 
 ## Lens: correctness
 
-The rules and algorithms against their worked examples. The edge cases: empty, zero, one, maximum,
-tie, absent, negative, overflow. Off-by-one, rounding direction, null handling, ordering, tie-breaks,
-time zones. Every failure branch reachable, and handled the way the spec says.
+The rules and algorithms against their worked examples, the edge cases, and every failure branch
+reachable and handled the way the spec says.
 
 ## Lens: design principles
 
-Judge the code by the fixed set of principles in `SKILL.md` — the project's declared rules first —
+Judge the code by the principles that decide, in `SKILL.md` — the project's declared rules first —
 using the signals in `design.md`: SOLID, "Balance" and the entry-point test. Raise a finding only with a
 concrete change scenario or defect risk; "violates principle X" on its own is not a finding.
 **Over-engineering is a finding with the same weight as a violation.** Layering and module boundaries
@@ -83,15 +82,9 @@ upgrade or removal is a proposal, like any other change.
 ## Lens: algorithms and efficiency
 
 Every finding here carries evidence — a measurement, a query plan, or a complexity estimate at the
-realistic size the spec states. Check the code against `modern-practices.md` ("Efficiency principles")
-and the stack playbook, and look too for what they do not list:
-
-- complexity at realistic N — nested scans, lookups or sorts inside loops; small N rarely matters;
-- cartesian explosions, and missing indexes for the queries actually issued;
-- lazy sequences enumerated twice; lock contention on common paths;
-- serializer or option objects rebuilt per call; expensive log arguments evaluated when the level is
-  off; exceptions used for control flow on hot paths;
-- regular expressions on untrusted input with a backtracking engine and no timeout.
+realistic size the spec states — small N rarely matters. Check the code against `modern-practices.md`
+("Efficiency principles") and the stack playbook, and look too for what they do not list; regular
+expressions on untrusted input with a backtracking engine and no timeout are a security finding too.
 
 ## Lens: security, tests, readability
 

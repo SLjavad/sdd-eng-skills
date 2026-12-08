@@ -29,10 +29,11 @@ make an unimplemented `Must` visible — see "Done when".
 leaves nothing verifiable until the end and hides integration problems until they are expensive. Prefer
 one capability working end to end, then the next.
 
-**First step is a skeleton that runs** — whichever of these the project has: project structure,
-wiring, configuration, a health check, the integration-test infrastructure (containers up, reset
-working), the architecture tests — and one trivial path proving the stack works. Everything after it
-has somewhere to land.
+**The first step stands on a skeleton that runs.** Where the walking skeleton was built during phase 3
+(`tech-spec-structure.md`), the first step builds on it and never rebuilds it. Otherwise the first
+step is the skeleton — whichever of these the project has: project structure, wiring, configuration,
+a health check, the integration-test infrastructure (containers up, reset working), the architecture
+tests — and one trivial path proving the stack works. Everything after it has somewhere to land.
 
 **Then, in this order of preference:** the flow with the most risk or the most unknowns first, while
 there is time to discover the spec was wrong; then the flows the primary journey depends on; then
@@ -68,8 +69,6 @@ Implements: <FR/NFR ids> · Spec: <tech spec files this builds>
 Summary: <one line: what this step delivers>
 
 **Goal.** One sentence: what exists after this that did not before.
-
-**Components.** The rows from the component inventory this step creates or changes, by name.
 
 **Files in scope.** The paths to create or modify — nothing outside them without a question.
 
@@ -121,7 +120,7 @@ Specs: the living spec files and change deltas this plan builds, by path
 
 ## Read first
 For an implementer starting cold: the product overview, the requirement files this change touches,
-the tech spec files for its components, then this plan. Each step lists its own reading.
+the tech spec files it builds, then this plan. Each step lists its own reading.
 
 ## Conventions
 What this change adds to the commands and rules in `AGENTS.md` — never a copy of them.
@@ -163,8 +162,8 @@ The plan is a working document, not a snapshot.
 - **Every requirement verified by anything other than an automated test** — an evaluation, a probe, an
   exercise, a structural check, a dedicated plan — **has a step that runs it**, with the passing
   result stated. One verified by an automated test is covered by the step that writes the test.
-- Every component in the inventory is created by exactly one step, and every flow is exercised by at
-  least one step's verification.
+- Every domain, data and contract file is built by a step, and every flow is exercised by at least one
+  step's verification.
 - Every step has real verification with an expected result, its files in scope and its reading list.
 - No step implements a requirement that does not exist, and none exists for no requirement.
 - Step 1 leaves the project running; no step depends on a later one; no step introduces a decision.

@@ -1,9 +1,8 @@
 # Current, idiomatic, efficient code
 
-Your knowledge of every stack is a snapshot, and the platforms move — major releases every year,
-security fixes every month, APIs superseded, libraries re-licensed. Code written from memory is
-written for the version you remember. This file is how you close that gap for whatever stack the
-project uses; the stack itself is chosen in the tech spec, not here.
+Your knowledge of every stack is a snapshot, and code written from memory is written for the version
+you remember. This file is how you close that gap for whatever stack the project uses; the stack
+itself is chosen in the tech spec, not here.
 
 ## Contents
 - Know the versions before writing code
@@ -68,6 +67,9 @@ Summary: How <project> writes <stack>: idioms, performance practice, what not to
 
 ## Concurrency and async
 ## Data access
+## Module contracts
+The code form of what a module offers other modules, decided once — for example one `I<Topic>` per
+topic in `<Module>.Contracts`, or a package's public functions.
 ## Security-relevant defaults
 ## Test toolchain
 Unit · integration (Testcontainers modules) · mutation · property-based ·
@@ -95,41 +97,31 @@ applied everywhere, including where it hurts.
 
 Stack-neutral; the playbook holds the concrete APIs.
 
-- **Measure first.** Benchmarks, profilers, and real query plans on production-like data. An
-  optimization without a measurement is a guess with a maintenance cost.
+- **Measure first** — an optimization without a measurement is a guess with a maintenance cost
+  (`references/quality/performance.md`).
 - **In this order**: the algorithm and data structure; then allocations and memory layout; then
   avoiding work — caching, batching, laziness.
-- **Choose structures by access pattern.** A read-mostly lookup on a measured hot path may deserve a
-  structure optimized for reads, such as frozen or perfect-hash collections where the stack has them;
-  elsewhere the ordinary collection is right.
-- **Expose immutable or read-only views** of collections, never the mutable original — clearer
-  contracts and fewer defensive copies.
-- **Allocation-aware APIs on hot paths**: span- or slice-based APIs, pooled buffers and connections,
-  streaming instead of buffering large payloads — in .NET, for example, `Span<T>`, `Memory<T>` and
-  `ArrayPool<T>`; elsewhere, the stack's equivalents.
+- **Specialised structures and allocation-aware APIs only on a measured hot path**; elsewhere the
+  ordinary collection and API are right.
+- **Expose read-only views** of collections, never the mutable original.
 - **Asynchronous all the way**: never block on async work, propagate cancellation, bound concurrency
   and queues.
-- **Data access**: no N+1, project only the columns needed, paginate by key, use set-based updates for
-  bulk changes, and read the query the ORM actually emits.
-- **Compile-time over run-time** — source-generated serializers, loggers and regular expressions over
-  reflection — where it is the stack's recommended default and adds no ceremony, where ahead-of-time
-  compilation or trimming requires it, or on a measured hot path.
-- **UI**: derive values during rendering, keep side effects (React effects, for example) for
-  synchronizing with the outside world, hold bundles within budget, and measure interaction latency
-  with the browser's own tools.
+- **Data access**: no N+1, project only the columns needed, paginate by key, set-based updates for bulk
+  changes, and read the query the ORM actually emits.
+- **Compile-time over run-time** — source generation over reflection — where it is the stack's
+  recommended default, where ahead-of-time compilation requires it, or on a measured hot path.
+- **UI**: derive values during rendering, keep side effects for synchronizing with the outside world,
+  hold bundles within budget.
 
 ## Superseded patterns
 
 Code from memory drifts toward the idioms that were current when the memory formed. When you produce
 a construct you have written many times, check it against the playbook's "Superseded" table and the
-analyzer output. The usual shapes: a new HTTP client per call; the wall clock read inside domain
-logic; a deprecated resilience or serialization library chosen by habit; a lock or cache API that has
-a better successor; a documentation generator the framework now provides natively.
+analyzer output — a new HTTP client per call, a deprecated library chosen by habit, an API that has a
+better successor.
 
 ## Readability still wins
 
-Modern idioms that are both clearer and faster — read-only collections in any language; in C#, for
-example, collection expressions, pattern matching and records — are the default everywhere. Low-level
-performance constructs — pooling, stack allocation, unsafe code, hand-tuned loops — belong only on a
-measured hot path, encapsulated behind a readable interface, with the measurement recorded next to them.
-If a reader must re-read a line to see why it is correct, the gain had better show in the numbers.
+Modern idioms that are both clearer and faster are the default everywhere. Low-level performance
+constructs — pooling, stack allocation, unsafe code, hand-tuned loops — belong only on a measured hot
+path, encapsulated behind a readable interface, with the measurement recorded next to them.

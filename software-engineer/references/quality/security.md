@@ -3,7 +3,7 @@
 Security is part of correctness, not a phase after it. A feature that works for the honest user and
 fails open for the dishonest one is not finished. Read this when designing or implementing anything
 that touches identity, permissions, input, secrets, money, personal data or external calls — and at
-every review.
+every review. You know the common attacks and defences; this file holds the house rules.
 
 ## Contents
 - Mindset
@@ -16,8 +16,8 @@ every review.
 ## Mindset
 
 - Ask of every entry point: who can call this, with what, and what happens if they lie?
-- Deny by default, fail closed, least privilege — for people, services and agents alike.
-- Defence in depth: validation at the edge does not excuse authorization in the core.
+- Deny by default, fail closed, least privilege — for people, services and agents alike; validation at
+  the edge does not excuse authorization in the core.
 - Your knowledge of attacks is dated. The current editions of the OWASP Top 10, the OWASP API Security
   Top 10, OWASP ASVS and the CWE Top 25 are the reference — check which edition is current rather than
   reciting one from memory. For features built on language models or agents, add the OWASP lists for
@@ -25,15 +25,11 @@ every review.
 
 ## Threat modelling, lightweight
 
-Four questions, answered in writing for every trust boundary a change creates or crosses:
-
-1. **What are we working on?** Assets and their data classes, actors, entry points, trust boundaries,
-   third-party and AI dependencies.
-2. **What can go wrong?** STRIDE per element — spoofing, tampering, repudiation, information
-   disclosure, denial of service, elevation of privilege — plus abuse of the business flow itself.
-3. **What are we going to do about it?** Mitigate, eliminate, transfer, or accept. An acceptance has an
-   owner and a revisit date.
-4. **Did we do a good enough job?** Every mitigation has a test or a check.
+For every trust boundary a change creates or crosses, answer in writing: what are we working on
+(assets and their data classes, actors, entry points, third-party and AI dependencies); what can go
+wrong (STRIDE per element, plus abuse of the business flow itself); what we do about it — mitigate,
+eliminate, transfer, or accept, an acceptance with an owner and a revisit date; and whether we did
+enough — every mitigation has a test or a check.
 
 spec2code's tech spec holds the full template. For a small change, four short paragraphs in the
 report are enough — and where the project has a threat model, add the new boundary or entry point to
@@ -46,42 +42,38 @@ Stack-neutral; the project's stack playbook names the concrete API for each.
 **Access control**
 - Authorize on the server for every request — per operation, per object, per tenant, per field.
   Checking the role is not checking ownership; the object-level check is the one that gets missed.
-- Hiding a button is not authorization.
 - A separate request and response model per operation, so a caller cannot set fields it must not
   (mass assignment) or receive fields it must not see.
 
 **Input and injection**
-- Validate all input on the server against a schema — types, ranges, sizes, allowed values — and
-  reject unknown fields where the contract allows.
-- Parameterize every query and command. No SQL, shell, path or expression built by concatenating
-  anything the caller controls. Never let input choose which type is deserialized.
-- Encode output for its context. In the UI, rely on the framework's escaping, sanitize any raw-HTML
-  sink, and allow only `http`/`https` in user-supplied URLs.
+- Validate all input on the server against a schema, and reject unknown fields where the contract
+  allows.
+- Parameterize every query and command; never let input choose which type is deserialized.
+- Encode output for its context; sanitize any raw-HTML sink, and allow only `http`/`https` in
+  user-supplied URLs.
 
 **Identity, sessions and tokens**
-- Standard protocols (OIDC/OAuth with PKCE) and vetted libraries; never hand-rolled token handling.
+- Standard protocols and vetted libraries; never hand-rolled token handling.
 - Verify signature, algorithm, issuer, audience and expiry on every token. Never accept a token issued
   for another audience, and never pass one on to a party outside its audience.
 - Browser apps keep tokens out of JavaScript-readable storage — prefer a backend-for-frontend with
   secure, HttpOnly, SameSite cookies, plus CSRF protection.
-- Hash passwords with a current memory-hard or iterated algorithm at the currently recommended cost —
-  check it, because framework defaults lag the recommendation.
+- Hash passwords at the currently recommended cost — check it, because framework defaults lag.
 
 **Secrets and cryptography**
 - Secrets live in a secret store, reached by workload identity where possible — never in code,
   committed configuration, logs, URLs, test fixtures, specs or handoff files. Refer to a secret by its
   name.
-- Use the platform's authenticated encryption and key management. No custom cryptography.
+- The platform's authenticated encryption and key management; no custom cryptography.
 
 **Limits, transport and outbound calls**
 - HTTPS only; HSTS for browser-facing apps.
 - Per-identity limits on rate, size, depth and time for everything a caller can trigger.
-- Outbound calls to caller-influenced URLs go through an allow-list (SSRF), with no automatic redirects.
+- Outbound calls to caller-influenced URLs go through an allow-list, with no automatic redirects.
 
 **Errors and logging**
 - Fail closed. The client gets a generic error and a correlation id; the detail goes to the log.
-- Log security events — sign-in, permission denied, bursts of validation failures — with sensitive
-  fields redacted by the logging pipeline, not by remembering to.
+- Log security events, with sensitive fields redacted by the logging pipeline, not by remembering to.
 
 **Dependencies**
 - A dependency is code you run with your own privileges. Before adding one, check maintenance, licence
@@ -90,8 +82,8 @@ Stack-neutral; the project's stack playbook names the concrete API for each.
 
 **Model and agent features** — any feature where a language model reads content or calls tools
 - Content the model reads is untrusted input, whoever wrote it — documents, email, web pages, tickets,
-  other users' text, tool results. Unlike SQL or HTML it cannot be escaped or validated into safety,
-  and no filter or prompt wording makes it safe: contain it by design.
+  other users' text, tool results. It cannot be escaped or validated into safety, and no filter or
+  prompt wording makes it safe: contain it by design.
 - Retrieval applies the asking user's permissions before content reaches the model, never after.
 - Every tool call is handled like an API request: its arguments validated against a schema and
   authorized in the tool handler, never trusted because the model produced them.

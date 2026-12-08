@@ -10,9 +10,9 @@ complete enough that a different agent — on a different model, in a different 
 conversation that produced them — can implement the project correctly, and split finely enough that it
 loads only the pages its task needs.
 
-That constraint is what makes this method worth the effort, and it is the bar every document is held
-to. This skill builds on `software-engineer`, which applies throughout; load both. Use the project's
-own refactoring or cleanup skill when one exists.
+That is the bar every document is held to — exact where an implementer would otherwise guess wrong,
+silent where the code can decide. This skill builds on `software-engineer`, which applies throughout;
+load both. Use the project's own refactoring or cleanup skill when one exists.
 
 ## The pipeline
 
@@ -28,8 +28,11 @@ own refactoring or cleanup skill when one exists.
 7. Close                user accepts; merge into the living specs; archive        → docs/specs/, docs/changes/archive/
 ```
 
-**Phases 1-4 run to completion before any implementation code is written.** When the plan is done, stop
-and hand it back. The user decides whether to implement here, later, or elsewhere.
+**Phases 1-4 run to completion before any implementation code is written** — except the walking
+skeleton, built once the stack and architecture are approved (`references/tech-spec-structure.md`).
+When the plan is done, stop and hand it back. The user decides whether to implement here, later, or
+elsewhere. **Phases 3 and 4 cover the release being built** — the product spec's In scope; what is
+marked Later gets its tech spec and plan as a change when its turn comes.
 
 **The specs are living.** `docs/specs/` always describes the system as it is — or, before the first
 release, as it is being built. A later major feature is a *change*: its product, requirement and design
@@ -66,7 +69,10 @@ with its header, cited by stable id, and reachable from `AGENTS.md` in two hops.
 
 - **Every plan step names the exact files it needs**, so nobody reads the whole bundle.
 - **Each fact is written once; everything else links to it.** A result, a status, a rule or a decision
-  copied into a second file drifts, and costs an edit every time it changes.
+  copied into a second file drifts, and costs an edit every time it changes. A decision lives in one
+  file — its ADR, or the one spec file it shapes — with the user's approval and its date recorded
+  there once, and at most a one-line board entry while it waits. Git log is the history: no file
+  keeps a change narrative.
 
 ## Load the phase you are in
 
@@ -102,19 +108,22 @@ it is.
 - **No `TBD`, no `etc.`, no "to be determined during implementation".** Either decide it, or record it
   in the gray-area register and cite its `Q-` id where the doubt sits — escalate, do not guess. An
   implementer must never have to invent a requirement.
-- **Concrete over descriptive.** Not "store the amount" but the field, its type, its precision, its
-  nullability, and its unit. Not "handle errors" but which error, what the caller sees, what is logged,
-  what is stored.
+- **Concrete over descriptive, where it matters.** Not "store the amount" but the field, its type, its
+  precision, its nullability, and its unit. Not "handle errors" but which error, what the caller sees,
+  what is logged, what is stored. Specify what an implementer could not guess or would get wrong —
+  rules, money, security, user-facing text, the schema, contracts between modules, and concurrency
+  and consistency (transaction boundaries, idempotency, lock order); what they decide well in code is
+  the plan step's latitude, not a gap.
 - **Terms are defined once, in the glossary, and used consistently.** Two words for one concept is how
   two implementations of it get built.
-- **Everything downstream of phase 2 cites requirement ids.** Components, flows, plan steps and
-  review findings name the `FR-`/`NFR-` they serve, and the traceability matrix is the one place
+- **Everything downstream of phase 2 cites requirement ids.** Aggregates, contracts, flows, plan steps
+  and review findings name the `FR-`/`NFR-` they serve, and the traceability matrix is the one place
   coverage is recorded.
 - **Small and findable.** Within the size budget, opening with its header, in its phase's folder.
 
 Before declaring a phase done, run this test: *if I handed only these files to a competent stranger, in
-another tool, what would they have to ask me?* Every answer is a gap. Fix it, or record it in the
-register.
+another tool, what would they have to ask me* — about what they could not decide well themselves?
+Every answer is a gap. Fix it, or record it in the register.
 
 ## Working method for the spec phases
 
@@ -126,10 +135,10 @@ the next gate.
 **Research, think, propose** — software-engineer's "Thinking beyond the ask". Ideas go to the
 proposal register. **Hard rule: a proposal is never built until the user accepts it.**
 
-**Write no implementation code during phases 1-4.** Sketching a type signature or a schema fragment
-inside the tech spec is the spec; creating project files is not. Research is the exception: to check a
-library's behaviour, or to put a real number on an NFR, build a throwaway probe in a scratch directory,
-keep the number, and say that is what you did.
+**Write no implementation code during phases 1-4**, except the walking skeleton. Sketching a type
+signature or a schema fragment inside the tech spec is the spec; creating project files is not.
+Research is the exception: to check a library's behaviour, or to put a real number on an NFR, build a
+throwaway probe in a scratch directory, keep the number, and say that is what you did.
 
 ## Order matters, and so does separation
 
@@ -224,15 +233,12 @@ document is now actively misleading — worse than having no document.
 | The lead writing code, or the coder editing specs | Ownership broken; neither file can be trusted |
 | A review round that adds new requirements | Moving goalposts; the loop never ends |
 | Flow with only a happy path | The failure behaviour will be invented under pressure |
-| Integration test against an in-memory substitute | Passes exactly where production fails |
-| Plan step verified by "it builds" | Not a verification |
-| Plan step that touches "wherever needed" | The component inventory is incomplete |
+| Plan step that touches "wherever needed" | The step's files were never worked out; name them |
 | Product spec naming a database | Solution chosen before the problem was stated |
 | A step whose result is checked three steps later | Wrong step boundaries |
 | Findings reported only in chat | Lost at the end of the session |
-| "The implementer can decide" | Either specify it or record it as a question — escalate, do not guess |
-| NFR with no number | A wish; it will be declared met by whoever is asked |
-| A `Must` requirement with no plan step | Unimplemented, and invisible without the matrix |
-| Requirement with no product-spec source | Invented scope, or an incomplete product spec |
-| An NFR category left silent | Not "not applicable" — just undiscovered until production |
-| "Verified" on an NFR whose mechanism was checked but outcome was not | Two different claims |
+| "The implementer can decide" about a rule, money, security or a contract | Specify it, or record it as a question — escalate, do not guess |
+| A spec file listing helpers, mappers and private types | Code detail in the spec; reviewed twice, and wrong once the code moves |
+| A tech-spec step that restates earlier files | Skip it and say so; each fact is written once |
+| Nearly every requirement a `Must` | No release was cut; propose one |
+| The whole product detailed in phase 3 before any code | Waterfall; detail the release being built, start the walking skeleton |

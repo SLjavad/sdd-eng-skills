@@ -1,9 +1,8 @@
 # Decision records
 
 Code shows what; it does not show which alternatives were tried and why they failed. Decisions are
-recorded where the next reader — human or agent, in any tool — will find them. This is the mechanism
-that lets the next session start informed instead of from zero, and it is worth more than any amount
-of in-code documentation.
+recorded where the next reader — human or agent, in any tool — will find them, so the next session
+starts informed instead of from zero.
 
 ## Contents
 - Three kinds of record
@@ -161,10 +160,8 @@ reason.
   unrelated work.
 - **When you discover why something odd is necessary, write it into the area record**, with the failure
   it prevents. That entry is worth more than the fix that prompted it.
-- **Performance-shaped and framework-shaped oddities are the usual kind**: a query written the long way
-  because the tidy form makes the ORM emit something pathological, a declaration order that is
-  actually filter nesting, an escaping option that keeps non-Latin text readable. None of these look
-  like anything from the outside.
+- **Performance-shaped and framework-shaped oddities are the usual kind** — a query written the long way
+  because the tidy form makes the ORM emit something pathological.
 
 Maintain that list per project. It is the cheapest defence against a confident agent — including
 you — undoing a hard-won fix.

@@ -1,50 +1,69 @@
 # Phase 3, part 1 — Technical spec: structure
 
-**Goal:** the roadmap. Detailed enough that an implementer creates the right classes, tables, types and
-flows without asking you anything, and specific enough that two implementers working from it
-independently would produce substantially the same system. Vagueness here becomes improvisation later.
+**Goal:** the roadmap. Exact about what an implementer could not guess or would get wrong — the rules,
+money, security, user-facing text, the schema, the contracts between modules, concurrency and
+consistency — so that two
+implementers working from it would build the same behaviour. Vagueness there becomes improvisation
+later. How it is built in code is the plan step's latitude, not the spec's.
 
 This part fixes **what exists**: the stack, the detail of the architecture decided at setup, domain,
-data, contracts, components. Part 2,
-`tech-spec-behaviour.md`, fixes how it behaves and how you will know it works.
+data, contracts. Part 2, `tech-spec-behaviour.md`, fixes how it behaves and how you will know it
+works.
 
 **Hard rule: no product decisions and no new requirements.** If writing this surfaces a question about
 what the product should do, go back to phase 1. If it surfaces a requirement nobody wrote down, add it
 in phase 2. Neither gets settled here, and neither gets buried in a design paragraph.
 
-**Hard rule: the tech spec satisfies the requirements, so it cites them.** Every component, flow and
-performance decision names the `FR-`/`NFR-` ids it serves, and you fill in the `Tech spec` and
-`Components` columns of the traceability matrix as you go. A design element serving no requirement is
+**Hard rule: the tech spec satisfies the requirements, so it cites them.** Every aggregate, contract,
+flow and performance decision names the `FR-`/`NFR-` ids it serves, and you fill in the `Tech spec`
+column of the traceability matrix as you go. A design element serving no requirement is
 either scope creep or a missing requirement — resolve which; do not leave it.
 
 Write to `docs/specs/03-tech/` — or, for a later change, as tech deltas (`changes.md`). Significant
 decisions go to `docs/adr/`.
 
+## Write only what is not written yet
+
+Phase 3 is the core — stack, architecture, domain, data, contracts — then the flows that need one and
+one short quality page (part 2). It is the same for every standard project; what scales it is this:
+
+- **Before each step, ask what it will add that no file already holds.** A step whose output would
+  restate earlier files is skipped; tell the user which step and why. If the answer is "a little",
+  propose skipping it rather than writing it.
+- **Coarse by default.** The tech spec describes modules, aggregates, data and contracts, and the
+  module layout once, in `architecture.md`. How the code inside a module is organised beyond that is
+  the implementer's, following software-engineer and the stack playbook.
+- **No optimization up front.** Nothing is tuned for a load no requirement states; part 2, Step 9,
+  writes the metric and the threshold that would trigger the work.
+
 ## Contents
+- Write only what is not written yet
 - The files
 - Step 1 — Choose the stack, with the user
 - Step 2 — Architecture
 - Step 3 — Domain model
 - Step 4 — Data model
 - Step 5 — Contracts
-- Step 6 — Component inventory
 
 ## The files
 
 | File | Holds |
 |---|---|
 | `stack.md` | One line per concern: choice, pinned version, when its support ends, the ADR that decided it |
-| `architecture.md` | Style, modules and dependency direction, composition root, forbidden leaks, diagram |
+| `architecture.md` | Style, modules and dependency direction, the module layout, composition root, shared pieces, forbidden leaks, diagram |
 | `contexts.md` | Where there is more than one bounded context: the context list, a record per context, the context map |
-| `domain/<aggregate>.md` | One aggregate per file |
-| `data/<store-or-context>.md` | Tables or collections for one store or bounded context |
-| `contracts/<surface>.md` | One API area, message group or outbound integration per file; `contracts/errors.md` holds the error taxonomy |
-| `components.md` | The component inventory; split per module past 300 lines |
-| `flows/`, `rules/`, `cross-cutting.md`, `performance.md`, `testing.md`, `security.md` | Part 2 |
+| `domain/<aggregate>.md` | One aggregate: its rules, invariants, states and operations, and its fields by name only |
+| `data/<store-or-context>.md` | Tables or collections for one store or bounded context — the one place types are written |
+| `contracts/<surface>.md` | One API area, message group, module's offer to other modules, or outbound integration per file — the one place payloads are written; `contracts/errors.md` holds the error taxonomy |
+| `flows/`, `quality.md` | Part 2 |
+
+**Each fact has one home** — the file this table gives it. A domain file names a field, an event or a
+call; its type, payload or shape lives in the data or contract file, and is linked, not repeated. A
+limit a caller can hit — a length, a range — is validated in the contract, and the column follows it.
 
 **Where the project's practices merge files**, a small system may keep each aggregate with its tables
-in one file, the endpoints and the error taxonomy in one `contracts.md`, all flows in `flows.md` and
-all rules in `rules.md` — as long as no file passes 300 lines and each still holds one coherent topic.
+in one file, the endpoints and the error taxonomy in one `contracts.md`, and all flows in `flows.md`
+— as long as no file passes 300 lines and each still holds one coherent topic.
 The ids stay in the headings; split a file again when it outgrows the cap.
 
 The rationale of every significant decision lives in its ADR. These files state the choice in one line
@@ -130,7 +149,11 @@ change. Then detail it:
   addendum and decided by the user at this phase's gate.
 - **Module boundaries and the dependency direction.** List every module and what it may depend on.
   Dependencies point inward, toward policy. State what the domain is forbidden to know.
+- **The module layout** — the folders or packages every module follows — once, here; never per module.
 - **The composition root** — the one place that wires everything.
+- **Shared pieces no module owns** — the host, a shared kernel, shared plumbing, the test kit: one line
+  each, saying what it holds. Everything a module owns lives in that module's domain, data and
+  contract files, and is not listed again.
 - **What must not leak inward.** Name the concrete types: the HTTP request, the provider's DTOs, the
   framework's attributes — and the ORM context, where the chosen style keeps the domain free of it.
 - **A diagram**, as Mermaid `graph`: modules as boxes, arrows for the allowed dependency direction only.
@@ -141,24 +164,49 @@ Then the check for the chosen style: does anything depend in a forbidden directi
 design show any of the style's signs of drift (software-engineer `references/architecture/`, the
 style's own file)? If so, say where and fix the design before continuing.
 
+### The walking skeleton
+
+Once the user has approved the stack and the architecture, build the skeleton while the rest of this
+phase is written. It is purely technical — no business rule, because none is specified yet: the
+solution and host, the module layout, one database round trip through that layout, the test kit with
+its containers, the verification command, CI where the project has it, and one end-to-end check of a
+page or endpoint that carries no rule. It proves the stack and the toolchain before the specs depend
+on them.
+
+It is one step, written from the plan's step template (`plan.md`) as a small change
+(`YYYY-MM-DD-walking-skeleton`) and verified like any other. It cites the stack ADR and the
+architecturally significant NFRs it proves, and fills no traceability cell — the plan's steps do. In
+multi-agent mode the coder builds it while the lead goes on specifying. What it teaches — a tool that
+fails, a version that does not work — goes back into `stack.md` and the playbook before the plan is
+written.
+
 ## Step 3 — Domain model
 
 Domain entities are **rich** — software-engineer's `design.md` has the rules. One file per aggregate:
 
-- **The aggregate root and its entities**: what each represents, its identity.
+- **The aggregate root and its entities**: what each represents, its identity, and its fields by name
+  — their types live in the data model.
 - **Behaviour**: the intention-revealing operations the aggregate exposes, each with the invariants it
-  enforces, the typed outcomes it can return, and any event it raises — only where something else must
-  react.
+  enforces, the outcomes it can return, and any event it raises, by name — only where something else
+  must react. An event another module receives has its payload in its contract; one handled inside the
+  module is named only. Each interaction with another module crosses as a command or as an event, not
+  both (software-engineer `modular-monolith.md` "Commands between modules").
 - **Invariants**, stated as rules, each with where it is enforced. An invariant with no enforcement
-  point is a comment.
-- **Value objects**, and why each exists rather than a primitive.
+  point is a comment. A lock, an upsert or a read order that correctness depends on is written in the
+  invariant it protects — "missing items are inserted at 0, then locked in ascending id" — never as a
+  list of repository methods.
+- **Value objects that carry a rule** — money and its rounding, a code that must validate — and the
+  rule. A type that only wraps a field is the implementer's choice.
+- **The rules and algorithms it enforces**, written here with their worked examples (part 2, Step 7)
+  — next to the invariant that uses them, not in a second file.
 - **Lifecycle**: for anything with states, the state machine as Mermaid `stateDiagram-v2` — states,
   allowed transitions, who triggers each, and which transitions are forbidden.
 - **Operations that are single calls on purpose**, because they represent one fact and must not be
   separable.
 - **What is exposed read-only**, and what reads bypass the aggregate through projections.
 - **Classification**: rich (the default), or plain CRUD with the reason it has no invariants to protect.
-  The user approves every plain-CRUD classification at the gate.
+  The user approves every plain-CRUD classification at the gate. Plain CRUD needs no domain file: one
+  line in its module's data file — what it stores — is enough.
 
 ## Step 4 — Data model
 
@@ -169,7 +217,8 @@ Concrete, per store. Not descriptions of fields — the fields.
 - **Keys**: primary, foreign, and every unique constraint. For each unique constraint, what duplicate it
   prevents — including the ones that arbitrate idempotency.
 - **Concurrency**: the version or concurrency token on every row two writers can contend for.
-- **Every index, with the query it serves.** An index that cannot name its query does not belong.
+- **Indexes beyond the keys only for a query a requirement's target or the stated volume makes slow**,
+  each with the query it serves. Any other index waits for its measurement (part 2, Step 9).
 - **Referential behaviour**: cascade, restrict, or set-null, per relationship, with the reason.
 - **Nullability semantics**: for each nullable column, what null *means* — not yet known, not
   applicable, or genuinely absent. These are different and get confused.
@@ -184,7 +233,8 @@ Concrete, per store. Not descriptions of fields — the fields.
 
 ## Step 5 — Contracts
 
-Every externally visible surface, fully specified.
+Every surface one part of the system offers another, fully specified — to the outside world, and
+between modules.
 
 - **Per endpoint**: method, path, authentication and the authorization rule (who may call it, on which
   objects), request shape with types and validation rules, response shape with types, every status
@@ -193,33 +243,16 @@ Every externally visible surface, fully specified.
   delivery guarantee, idempotency key, ordering key, and the envelope with its schema version
   (software-engineer `event-driven.md` "Contracts and versioning").
 - **Per outbound call**: the service, the operation, request and response shapes, and a link to its
-  row in the resilience table (`cross-cutting.md`, Step 9) — timeout, retry, and what your system
+  row in the resilience table (`quality.md`, Step 8) — timeout, retry, and what your system
   does when it fails or never answers.
+- **Per module, what it offers other modules**: its operations grouped by topic, each with its inputs,
+  results and failures. The code form — an interface, a protocol, a package's public functions — is
+  the stack's, decided once in its playbook. Any view or table another module may read, under its ADR
+  (software-engineer `modular-monolith.md` "Data ownership"), is listed here by name, pointing to its
+  columns in the data file — so no consumer reaches for the base tables.
+- **Plain CRUD surfaces** need one paragraph each: the resource, its field rules and its refusals.
 - **Versioning**: how a breaking change is introduced.
 - **The error taxonomy**, in `contracts/errors.md`: the categories of failure, the status or code each
   maps to, and what the caller is expected to do about it. One shape, defined once.
-
-## Step 6 — Component inventory
-
-This is the "what do I create" answer. A table, one row per component — a unit with its own
-responsibility; its contract types, mappers and private helpers belong to its row.
-
-```markdown
-| Component | Kind | Module/layer | Responsibility (one sentence) | Satisfies | Collaborators | Notes |
-|---|---|---|---|---|---|---|
-```
-
-- **One sentence per responsibility.** If it needs "and", check the two jobs against single
-  responsibility (software-engineer `design.md`): split the row only when they change for different
-  reasons.
-- **Every component names the reason it exists.** A component whose row reads as forwarding is a layer
-  with no purpose; remove it.
-- **An interface appears only where it passes the need test** in software-engineer's `design.md`
-  ("Balance"). Then it and its implementation are separate rows, with the module each lives in — the
-  interface belongs to the layer that needs it, the implementation to the layer outside.
-- **`Satisfies` carries the requirement ids** this component exists for. An empty cell is a question to
-  answer, not a cell to leave blank.
-- **The inventory is exhaustive.** If a plan step later needs a component that is not in this table,
-  this document was incomplete.
 
 Continue with `tech-spec-behaviour.md`.

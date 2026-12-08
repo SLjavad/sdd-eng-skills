@@ -61,6 +61,8 @@ Summary: What customers and support agents can do with an order — place, chang
 Related: docs/specs/03-tech/domain/order.md · docs/specs/03-tech/flows/FL-03-cancel-order.md
 ```
 
+- **The header is for finding, not history.** `Related` names the few files a reader of this one needs
+  next; there is no "Updated" line and no list of edits — git holds that.
 - **Stable ids for everything that gets cited**: `FR-` and `NFR-` (three digits), `ADR-` (four), `Q-`,
   `P-`, `C-` (capability), `J-` (journey), `FL-` (flow), `RL-` (rule), `TH-` (threat), `CH-` (change).
   The id appears in the heading that defines the item, so a text search finds exactly one definition.
@@ -172,8 +174,8 @@ Summary: The rules every agent follows on this project, whatever tool it runs in
                               smuggle; security is correctness; confidential data never goes to remote
                               tools; check the pinned versions; evidence before assertions; the
                               project's own rules bind; risk lists are a floor, not a fence
-## Design                      dependency rule; SOLID, DRY and KISS/YAGNI only, the simpler design
-                              winning; over-engineering counts as a defect; rich domain
+## Design                      dependency rule; SOLID, DRY and KISS/YAGNI decide, others only inform;
+                              the simpler design winning; over-engineering counts as a defect; rich domain
                               entities and what stays plain; the rules of the architecture styles
                               the ADR names and of the patterns in use; failure design; the
                               architecture tests

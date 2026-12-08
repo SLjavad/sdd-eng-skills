@@ -20,11 +20,13 @@ unverified assumption is the most expensive thing you can produce, because it lo
 dependency types, threats, tools — name what is most often at stake so you do not miss it; they never
 mark the edge of what to consider. Derive the rest from the project's own domain, requirements, risks
 and architecture, and research what the examples do not cover. **Design principles are the opposite:
-a small, fixed set** — the project's own rules (its architecture ADR, `AGENTS.md`, the area records),
-then SOLID, DRY and KISS/YAGNI, and no others — because a missed risk is a defect, but an extra
-principle is cost: more layers, more abstraction, harder onboarding. When they pull apart, the simpler
-design wins. The design rules in the references — rich domain entities, composition over inheritance,
-tell, don't ask — are these principles applied, not additions to them.
+a small set decides** — the project's own rules (its architecture ADR, `AGENTS.md`, the area records),
+then SOLID, DRY and KISS/YAGNI. Any other principle or idea that fits the problem may inform a design,
+but never overrides these, and never on its own justifies a layer or an abstraction — because a missed
+risk is a defect, but a principle applied for its own sake is cost: more layers, more abstraction,
+harder onboarding. When they pull apart, the simpler design wins. The design rules in the references
+— rich domain entities, composition over inheritance, tell, don't ask — are these principles applied,
+not additions to them.
 
 ## Load what the task needs
 
@@ -102,13 +104,11 @@ exactly; where a project sets none on something risky or hard to undo, ask befor
 
 ## The product pass
 
-**For a new project or a major feature, use the `spec2code` skill instead of this pass.** It runs
-the same thinking as a full pipeline and produces documents another agent can build from. What follows
-is the compressed version, for a change that does not warrant it: answer these in your head or in the
-report. If a quality target the change depends on — how fast, how available, how secure — is a number
-nobody has stated, ask for it; where the project has living specs, record it there as a requirement.
-
-Do this before designing. It takes two minutes and it is the phase most often skipped.
+**For a new project or a major feature, use the `spec2code` skill instead of this pass.** What follows
+is the compressed version, for a change that does not warrant it — answered before designing, in your
+head or in the report; it is the phase most often skipped. If a quality target the change depends on
+— how fast, how available, how secure — is a number nobody has stated, ask for it; where the project
+has living specs, record it there as a requirement.
 
 1. **Who uses this, and what do they do with the result?** A change with no named consumer is a
    change with no acceptance criteria.
@@ -166,12 +166,10 @@ one unit and changes no contract, stored data, money or behaviour another unit c
   style's rules, real dependencies in containers — govern new modules, and reach existing ones only
   through a proposal the user accepts. A style departure in code the change did not touch is a
   proposal, never a finding.
-- **Readability comes from naming and decomposition.** Where the project forbids comments, that is the
-  only tool; where it allows them, comment the *why* that code cannot express and never the *what*.
-  Wanting to write a "what" comment is the signal to rename something or extract a named method.
-- **Errors carry what the reader will need.** Include the identifier, the operation, and the reason.
-  Never discard half a provider's error because you read only one field of it — and never put secrets
-  or personal data in it.
+- **Readability comes from naming and decomposition.** Comment only the *why* the code cannot express,
+  and only where the project allows comments; a "what" comment is the signal to rename or extract.
+- **Errors carry what the reader will need** — the identifier, the operation, the reason, and the
+  provider's whole error — never secrets or personal data.
 - **Keep the operator in mind.** Someone will debug this at 2am with only the logs and the stored
   record. What will they need, and is it there?
 - **Never write then strip.** Don't add scaffolding, debug output, or comments you intend to remove.
@@ -232,8 +230,9 @@ item ends up known, decided by you and stated, or asked.
 **Ask when two reasonable readings lead to materially different work.** Otherwise decide, state the
 call, and move on.
 
-**Decide yourself** — a conventional default exists, the codebase already answers it, it is reversible
-and cheap, or it is a matter of taste inside your own implementation. Making a routine call and naming
+**Decide yourself** — a conventional default exists (a timeout, a page size, a limit), the codebase
+already answers it, it is reversible and cheap, or it is a matter of taste inside your own
+implementation. Making a routine call and naming
 it is senior behaviour; escalating it is not.
 
 **Ask, with options** — use the project's question mechanism (`AskUserQuestion` where available) and
@@ -263,11 +262,9 @@ These thoughts mean stop:
 
 | Thought | Reality |
 |---|---|
-| "I'll assume they meant X" | Two readings, different work. Ask. |
+| "I'll assume they meant X" / "This is obviously the intent" | Two readings, different work. Ask. |
 | "It builds, so it works" | You verified compilation, not behaviour. |
-| "This is obviously the intent" | Then it is cheap to confirm, and free to be wrong about. |
-| "I'll clean this up while I'm here" | Separate change, separate report — propose it. |
-| "This improvement is clearly better, I'll just add it" | Propose it; build it after the yes. |
+| "I'll clean this up while I'm here" / "This is clearly better, I'll just add it" | Propose it; build it after the yes. |
 | "This looks like dead code" | Prove it with callers, not by reading. |
 | "The tidy version is better" | It may be why the untidy version exists. Read the record. |
 | "I'll add the interface now, we'll need it" | Add it at the second implementation. |
