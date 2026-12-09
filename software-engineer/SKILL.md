@@ -246,7 +246,8 @@ present the real alternatives with their trade-offs and your recommendation:
 - Something looks wrong but is documented as deliberate, and you believe the document is stale.
 - A constraint you were given makes the request unachievable as stated.
 
-**When unsure which side of the line you are on, it is significant.**
+**When unsure which side of the line you are on**, ask if a wrong guess would be costly to undo —
+stored data, a contract, money or security; otherwise decide and state the call.
 
 Do everything inside the approved scope that does not depend on the answer first, then ask one
 well-formed batch of questions with the work already staged behind them. A blocking question —
