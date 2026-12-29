@@ -36,7 +36,7 @@ module of a modular monolith. You know the style; this file holds the house rule
   and its endpoint or message consumer, together — `Orders/CancelOrder/`, `Orders/ChangeDeliveryDate/`
   — never `Controllers/`, `Services/`, `Repositories/`.
 - **Commands and queries are separate slices** (`references/patterns/application.md` "Commands and
-  queries"); a slice that reads and writes is two slices.
+  queries"); a slice that changes state and also answers a query is two slices.
 - **Adding a feature adds a slice**; it does not edit a shared service.
 - **The handler orchestrates**: authorize, load, call domain behaviour, save, respond. Cross-cutting
   steps wrap the handlers as a pipeline once several repeat them (`references/patterns/code.md`

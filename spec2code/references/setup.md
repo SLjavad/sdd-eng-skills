@@ -1,7 +1,8 @@
 # Project files
 
 **Goal:** the project explains itself to any agent from its files alone. This is housekeeping: do it
-while the business outline is written, and do not make a stage of it or ask the user about it.
+while the business outline is written, and do not make a stage of it. The only thing to ask the user
+is the project's own rules, each at the moment given below.
 
 ## What to create
 

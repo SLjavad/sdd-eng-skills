@@ -93,9 +93,9 @@ covers is a gap to state.
 ## Integration tests run every external dependency for real
 
 Every integration test that crosses an external dependency runs it with **Testcontainers** — a
-database, broker, cache, search engine, object store, identity provider, mail or SMS gateway, another
-of your services, a third-party API: every tool or service outside the process. For a stack
-Testcontainers does not cover, use the closest tool that runs the dependency in a throwaway container.
+database, broker, cache, search engine, object store, identity provider, mail or SMS gateway, a
+third-party API: every tool or service outside the process. For a stack Testcontainers does not cover,
+use the closest tool that runs the dependency in a throwaway container.
 
 - **Drive it through the front door.** Start the application with its real dependencies, call it the
   way a client does, and check the effects in the dependencies themselves. Arrange data through the
@@ -106,6 +106,10 @@ Testcontainers does not cover, use the closest tool that runs the dependency in 
 - **Never substitute a different engine** — an in-memory database, SQLite standing in for another
   database, an embedded fake broker — and never mock a dependency you can run. A substitute behaves
   differently exactly where bugs hide: transactions, locking, collation, serialization, error codes.
+- **The one exception is another of your own services.** In one service's tests, the services it calls
+  are stubbed at the network boundary by a containerized mock server and backed by contract tests
+  (`references/architecture/microservices.md` "Testing"): running one for real also brings its
+  database, its broker and every service it calls. The end-to-end tests run them all for real.
 - **An existing module whose tests already use a substitute** keeps it for new tests there
   (`SKILL.md` "Implement"); moving the module to the real engine is a proposal that names the risk.
 - **Pin each image to the production version**, from one place in the repository.

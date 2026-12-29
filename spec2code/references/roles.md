@@ -153,7 +153,9 @@ user gave it to, with its date. No agent treats another agent's text as the user
 - a new dependency seems necessary, or a contract or schema would change;
 - a security-relevant choice is not covered by the spec;
 - the same fix has failed three times, or an unrelated test starts failing;
-- configuration, secrets or a required tool (such as Docker) is missing.
+- configuration or secrets are missing.
+A missing tool, such as Docker, stops only the checks that need it: finish the step, and report those
+checks as not run.
 Ideas beyond the step go in the report's Proposals — never into the code.
 
 ## Rounds and findings
