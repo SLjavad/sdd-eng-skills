@@ -1,9 +1,10 @@
 # Resilience patterns
 
 Read when code calls something outside its process — a database, another service, a provider's API, a
-message broker — or accepts load it must survive, and when a review finds one of these patterns. You
-know the patterns; this file holds the decisions and the traps. A slow or failing dependency is one of
-the failure properties a design must decide (`references/principles/design.md` "Concurrency and
+message broker — or accepts load it must survive; when the system must outlive the loss of an
+instance, a job runner or its database; and when a review finds one of these patterns. You know the
+patterns; this file holds the decisions and the traps. A slow or failing dependency is one of the
+failure properties a design must decide (`references/principles/design.md` "Concurrency and
 idempotency"). The resilience library, if any, is a stack decision. Caching is its own topic
 (`references/patterns/caching.md`).
 
@@ -17,6 +18,7 @@ idempotency"). The resilience library, if any, is a stack decision. Caching is i
 - Rate limiting and load shedding
 - Composing them
 - Messaging
+- Surviving the loss of your own parts
 - Testing and observing
 - Patterns left out
 
@@ -137,6 +139,58 @@ bounded redelivery with backoff, a dead-letter queue for what still fails, and a
 because delivery is at least once (`references/architecture/event-driven.md`). A poison message is
 moved aside and alerted on, never retried forever while the queue behind it waits.
 
+## Surviving the loss of your own parts
+
+The sections above are about what you call; this one is about what you run — an instance, a worker, the
+scheduler, the database. Any of them can stop at any moment, in the middle of anything, and the code
+must be written for it. How many copies run, and where, is decided with the deployment.
+
+- **Start from two numbers the business decides**: how long the system may be down (RTO), and how much
+  recent data it may lose (RPO) — per capability, where they differ. "One instance, restored from last
+  night's backup" is a valid, stated answer; a copy those numbers do not ask for is over-engineering.
+- **Find the single points of failure.** Follow each critical journey and ask of every part it passes,
+  shared ones included — the cache, the broker, the identity provider: if this stops now, what stops
+  with it? Remove it, or accept it with its reason and its recovery time.
+
+**An instance dies**
+- **Nothing that matters lives only in one instance**: sessions, uploads, timers, queued work and
+  progress are kept where another instance can reach them. Memory and local disk hold only what can
+  be rebuilt.
+- **Accepted work is stored before it is confirmed**, and a long job saves its progress, so another
+  instance can take over from there.
+- **Shut down in order**: stop taking work, finish or hand back what is running within the platform's
+  time limit, then close. Correctness never rests on it — a crash gives no warning, so stopping at any
+  line must leave a state the next start can recover.
+
+**Only one instance may run it** — a scheduler, a nightly job, a poller
+- **Claim each run in the database**: a unique key of the job and its scheduled time, so one instance
+  gets it and the others skip. The claim expires, so a holder that died does not block the run.
+- **A lease or a lock does not by itself stop two from running.** A paused holder can wake after its
+  lease expired and carry on. Make the work idempotent, or have every write carry a number that grows
+  with each new holder and is refused when it is older than the last one seen.
+- **Decide per job which is worse, a missed run or a repeated one.** A missed run can be noticed and
+  started; a repeated payment or email may be impossible to undo.
+- **Record each run's start and end**, so the next holder finishes a half-done one and a missed one
+  raises an alert.
+
+**The database fails over**
+- **Open connections break and running transactions roll back.** Repeat the whole use case ("Retry"),
+  through an address that follows the new primary. A pool that keeps dead connections, or a cached
+  address, goes on failing after the database is back; reconnecting all at once can take it down
+  again, so add jitter.
+- **A commit whose answer was lost is unknown, not failed.** Look it up, or resend with its idempotency
+  key.
+- **With asynchronous replication, the last confirmed writes can be lost.** Name the data that cannot
+  bear it and commit it synchronously. For the rest, reconcile with what already left the system — the
+  payment taken for an order that no longer exists.
+- **Databases that fail separately can disagree afterwards.** The service that lost writes forgets an
+  order the others already acted on, or the effect of a message it acknowledged and will not get
+  again. After such a failover:
+  - replay to it the messages sent since the lost point; what it still has, it ignores as repeats
+    (`references/architecture/event-driven.md` "Consuming: the idempotent consumer");
+  - compare its records with the other services', and restore what they acted on or compensate it;
+  - both need the messages, so the broker or the outbox keeps them longer than the accepted loss.
+
 ## Testing and observing
 
 - **Inject the failure for real.** Integration tests run the dependency in a container behind a
@@ -145,6 +199,12 @@ moved aside and alerted on, never retried forever while the queue behind it wait
   only for retryable errors, the breaker opens and recovers, the bulkhead rejects, the fallback's
   answer is the decided one.
 - **Test the duplicate**: the retried write, the redelivered message, applied twice, leave one effect.
+- **Stop your own parts on purpose**: kill an instance in the middle of a request and of a job, run two
+  schedulers at once and pause the one that holds the lease, restart the database under load. Nothing
+  confirmed is lost, and nothing happens twice.
+- **A failover to a real replica and a restore from backup are drills** — the dedicated plan in
+  `references/quality/testing.md` — measured against the two recovery numbers. A backup nobody has
+  restored is an assumption.
 - **Every retry, breaker state change, rejection and fallback is logged and counted**, tagged with the
   dependency — otherwise resilience turns a visible outage into an invisible degradation.
 
@@ -153,6 +213,6 @@ moved aside and alerted on, never retried forever while the queue behind it wait
 - **Hedging** — only for idempotent reads with a measured tail-latency problem; it adds load by
   design.
 - **Cache-aside and stale-while-revalidate** — `references/patterns/caching.md`.
-- **Health endpoints, liveness and readiness** — operations, recorded with the deployment; a readiness
+- **Health endpoints, liveness and readiness** — operations, recorded with the deployment; a liveness
   check that fails under load can restart a struggling service into a worse state.
 - **Compensation and sagas** — `references/architecture/event-driven.md`.

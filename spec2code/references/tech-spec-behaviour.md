@@ -97,11 +97,14 @@ system shares across modules. One line each: the decision, or a link to where it
 release, one that does not apply says so — silence reads as oversight.
 
 - **Resilience** is one table, a row per outside dependency (software-engineer `resilience.md`
-  "Decide per dependency"); each outbound contract links its row.
+  "Decide per dependency"); each outbound contract links its row. Under it, one line per single point
+  of failure, removed or accepted with its reason, and the data a failover may not lose (the same
+  file, "Surviving the loss of your own parts").
 - **Caching** is one table, a row per cached data set (software-engineer `caching.md` "Decide before
   caching").
 - **Deployment and operations**: where it runs and in which environments, how a release rolls out and
-  rolls back, migrations at deploy, backup and restore, health checks and alerts.
+  rolls back, migrations at deploy, backup and restore against the two recovery numbers, health checks
+  and alerts.
 
 ## Performance, and how every NFR is met
 

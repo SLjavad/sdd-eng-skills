@@ -172,6 +172,7 @@ declared met by whoever is asked. Convert or delete:
 | "Search must be fast" | p95 response ≤ 300 ms at 50 req/s sustained, measured at the API boundary |
 | "Must scale" | 10× current volume — 500 orders/day — with no change to the deployment topology |
 | "Must be highly available" | 99.5% monthly, excluding announced maintenance; degrades to read-only rather than erroring |
+| "We cannot lose data" | After losing the database: back within 1 hour (RTO), with at most 5 minutes of confirmed orders lost (RPO), measured by a restore drill before the release |
 | "Must be secure" | Meets the chosen OWASP ASVS level for the listed requirement ids; no credential, token or payment field appears in any log or client response, verified by tests over captured logs and every response contract |
 | "Must be maintainable" | Every pricing rule has an automated test; a new product type needs no change to existing rule classes |
 

@@ -68,7 +68,7 @@ Found late, they mean rebuilding. Go through every row against every capability,
 | History and proof | what must be provable later: who did what, the price at that moment, what a record said before it changed |
 | Outside systems | what it must work with, who owns the truth of each piece of data, what happens when it is down |
 | Volume | how many users, transactions and records now, and growing how fast; the peaks |
-| Availability | what a stop costs, and how long and when one is acceptable |
+| Availability and recovery | what a stop costs, and when one is acceptable; two numbers — how soon it must be back, and how much of the latest work may be lost |
 | What cannot be undone | payments, messages to people, deletions; two people wanting the same last item |
 | Place and language | countries, languages, time zones, calendars; devices; use without a connection |
 | Existing data | what must be brought over, from where, and how clean it is |

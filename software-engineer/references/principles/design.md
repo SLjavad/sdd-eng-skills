@@ -173,10 +173,10 @@ effect repeated, a duplicate record someone must clean up, a lost update. A natu
   say what happens when it is full.
 
 Concurrency and idempotency are two of the failure properties a design must decide; resilience to a
-slow or failing dependency (`references/patterns/resilience.md`), data consistency across separate
-updates (`references/architecture/event-driven.md`), and compatibility with old clients and old data
-are others. Decide each one the system actually has, and `testing.md` asks the tests to challenge
-them.
+slow or failing dependency and to the loss of your own parts (`references/patterns/resilience.md`),
+data consistency across separate updates (`references/architecture/event-driven.md`), and
+compatibility with old clients and old data are others. Decide each one the system actually has, and
+`testing.md` asks the tests to challenge them.
 
 ## Irreversibility
 

@@ -43,7 +43,7 @@ names.
 | Sending a change across a boundary as a message, or using events, an outbox, a saga or event sourcing | `references/architecture/event-driven.md` |
 | Reaching for a design pattern, or reviewing one | `references/patterns/code.md` — when each pattern earns its place and how it goes wrong |
 | Shaping how use cases take input, reach storage and report outcomes | `references/patterns/application.md` — commands and queries, CQRS, repository, unit of work, result type |
-| Calling anything outside the process, or accepting load it must survive | `references/patterns/resilience.md` — timeouts, retries, breakers, bulkheads, fallbacks |
+| Calling anything outside the process, accepting load it must survive, or surviving the loss of an instance, a job runner or the database | `references/patterns/resilience.md` — timeouts, retries, breakers, bulkheads, fallbacks, failover |
 | Adding a cache, or when a read is too slow or a dependency too loaded | `references/patterns/caching.md` |
 | Writing, judging or planning tests | `references/quality/testing.md` — four test lenses and the flow's other risks, Testcontainers for every external dependency, mutation testing |
 | Something fails — a bug, a failing or flaky test, a broken build, a regression | `references/quality/debugging.md` — reproduce, narrow, one hypothesis at a time, fix the cause, guard it |
