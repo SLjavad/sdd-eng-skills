@@ -1,21 +1,21 @@
-# Phase 6 — Review and feedback
+# Reviewing a part
 
 **Goal:** find what the implementation got wrong while it is still cheap, record every finding in a
 file, and close the loop so the same correction is never needed twice.
 
-**Any agent can run this** — the spec author, the implementer, or a fresh one with no history. So it is
-written to work from the artifacts alone: the living specs, the change folder, and the code. Never
-assume the reviewer remembers the conversation, and never assume the fixer does either. A reviewer with
-no memory of writing the code catches more than one that has; if the user has a choice, prefer that one.
-In multi-agent mode it runs in the lead role, and its blocking findings reach the coder as a fix step
-(`multi-agent.md`, the protocol's "Rounds and findings").
+**Every part is reviewed before it is shown.** A later release check looks only at what no single part
+could show (`changes.md`).
+
+**Any agent can run this** — the one that wrote the code, or a fresh one with no history. So it is
+written to work from the artifacts alone: the specs, the plan and the code. A reviewer with no memory of
+writing the code catches more than one that has; where the project has another agent, or the user can
+open a fresh session, prefer that for the parts that carry money, security or data.
 
 Write the review to one file, `docs/changes/CH-NNN-<slug>/reviews/R-NN.md`: a short summary first —
-counts by severity, blockers by name, what was checked — then the findings, grouped by lens. Only past
-the 300-line cap does it split into `reviews/R-NN/`, by lens group, with the summary in `README.md`.
-**A review with no findings writes no file**: one line on the change's status in `proposal.md` records
-the date and what was checked. A task's review in multi-agent mode uses the same finding format, and is
-written only when its coder must act; this phase reviews the whole change before it closes.
+the part, counts by severity, blockers by name, what was checked — then the findings, grouped by lens.
+**File only what outlives the session**: findings another agent must fix, or that stay open. When the
+same agent reviews and fixes at once, the part's result names what was found, fixed and checked
+instead.
 
 ## Contents
 - What to review against
@@ -36,11 +36,10 @@ will trust it.
 
 Then, in order:
 
-1. **Requirement coverage — start at the matrix, not the code.** Every `Must` with no tech spec entry or
-   no plan step is a finding before you have opened a single source file — the cheapest finding you will
-   ever raise. Then follow each plan step to its result — the step's *Result*, or in multi-agent mode
-   the task's report — and check the claim: a step marked `done` whose acceptance criteria are not
-   actually met is worse than one still open.
+1. **Requirement coverage — start at the matrix, not the code.** Every `Must` of the part with no tech
+   spec entry or no plan step is a finding before you have opened a single source file — the cheapest
+   finding you will ever raise. Then follow each plan step to its result and check the claim: a step
+   marked `done` whose acceptance criteria are not actually met is worse than one still open.
 2. **Spec conformance.** Does what was built match the files it claims to implement — the aggregates,
    tables and contracts as specified?
 3. **Requirement verification, FR and NFR** — see below. The part most often skipped, and the part where
@@ -55,20 +54,18 @@ Then, in order:
    worked examples and edge cases, design, domain, dependencies, efficiency at the spec's stated scale,
    the security audit (always), tests, readability and leftovers — plus the architecture tests an ADR
    names.
-8. **The documents tell the truth.** The change deltas, ADRs and area records match the code, so the
-    merge at close (`changes.md`) will leave the living specs correct. A mismatch is a `spec-defect`
-    finding, or `conformance` where the code is what is wrong.
+8. **The documents tell the truth.** The specs, ADRs and area records match the code. A mismatch is a
+   `spec-defect` finding, or `conformance` where the code is what is wrong.
 
 The order above is the minimum; add any lens the change calls for — a data migration, accessibility,
 operability, compatibility with existing clients.
 
 ## Finding format
 
-Every finding — in this phase's review and in a multi-agent task's review alike — uses the one finding
-format in software-engineer's `references/quality/review.md` ("Writing findings"), with this phase's
-lenses: requirement-gap, conformance, unverified, silent-risk, failure-path and spec-defect. `F-` ids
-are scoped to the change and allocated in one sequence across its task reviews and phase-6 reviews —
-by the lead in multi-agent mode, by the reviewer otherwise. Cite them as `CH-007/F-12`.
+Every finding uses the one finding format in software-engineer's `references/quality/review.md`
+("Writing findings"), with these lenses beside its own: requirement-gap, conformance, unverified,
+silent-risk, failure-path and spec-defect. `F-` ids are scoped to the change and run in one sequence
+across its reviews; cite them as `CH-007/F-12`.
 
 **A defect that pre-dates the change**, in code it did not touch, is recorded with `Introduced by this
 change: no` and never blocks the change. Tell the user at once when it is a blocker or major; it
@@ -111,13 +108,13 @@ preferred it.
 
 ## The loop
 
-1. **The reviewer writes all findings to the files** before any fixing starts. Reviewing and fixing in
+1. **The reviewer lists all findings** before any fixing starts. Reviewing and fixing in
    the same pass produces a shallow review, because the reviewer starts optimising for what is easy to
    fix.
 2. **Present a summary**: counts by severity, and the blockers by name.
 3. **The fixer works the findings in severity order**, filling in `Outcome` on each and setting
-   `Status`. In multi-agent mode the coder never edits a review: it reports each outcome in its next
-   report, and the lead records `Outcome` and `Status`.
+   `Status` — or, where the fixer is another agent, reporting each outcome for the reviewer to record
+   (`roles.md`).
 4. **Rejections need a written reason**, in the file, and a blocker or major is rejected only by the
    user — until then it stays open. "Deliberate because X" is a legitimate outcome and becomes an
    area-record entry — see below.
@@ -125,7 +122,7 @@ preferred it.
    re-review untouched code.
 6. **Close the review** with a line stating what remains open and why.
 
-Findings live in files, not in chat. A session ends; the file does not.
+What is still open when the session ends lives in a file, not in chat.
 
 ## Feed it forward
 
@@ -137,17 +134,17 @@ The point of recording feedback is that the correction is not needed a second ti
   it to the area record, the stack playbook, `AGENTS.md`, or an architecture test, so it is prevented
   rather than caught.
 - **A whole category of finding appearing repeatedly** means the spec was too vague in that area. Note
-  it, so the next change's tech spec covers it up front.
+  it, so the next part's design covers it up front.
 
 ## Done when
 
 - Every blocker and major the change introduced is fixed, or rejected by the user with a written
   reason; the ones that pre-date it are with the user.
 - Every fix has been verified against the finding that prompted it.
-- Every `Must` requirement has been checked against its acceptance criteria, not just against its step
-  being `done`.
-- Every requirement — FR and NFR — has its verification outcome recorded once, in its step's result
-  (one agent) or report (multi-agent): the test that ran, the probe result and what it ran against, an
+- Every `Must` requirement of the part has been checked against its acceptance criteria, not just
+  against its step being `done`.
+- Every requirement of the part — FR and NFR — has its verification outcome recorded once, in its step's
+  result or report: the test that ran, the probe result and what it ran against, an
   explicit "mechanism checked, outcome not measured", or an explicit "not verified, needs X". No blanks;
   where one falls short, the gap is a finding here.
 - The security lens ran, and the critical and high findings the change introduced are closed.

@@ -24,9 +24,9 @@ and KISS/YAGNI are what "Balance" enforces.
 Dependencies point **inward**, toward policy and away from mechanism. **The direction is fixed; the
 number of layers is not.** The domain — the entities and the rules they hold — never references the
 web or UI framework, the message bus or a provider's SDK. How many layers sit between them is the
-project's architecture decision, made at setup and recorded in its ADR; each style's rules, and where
-it fits, are in `references/architecture/`. Follow the chosen style, and add no layer it did not
-choose.
+project's architecture decision, made from its requirements and recorded in its ADR; each style's
+rules, and where it fits, are in `references/architecture/`. Follow the chosen style, and add no layer
+it did not choose.
 
 - **A framework or vendor type in a domain signature is a leak** — an HTTP request object, a
   provider's DTO, a UI framework type. Map at the boundary instead.

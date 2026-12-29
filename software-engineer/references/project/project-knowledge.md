@@ -19,18 +19,19 @@ docs, or whenever a project has no `AGENTS.md`.
 ```
 AGENTS.md          entry point for every agent and tool — short, always loaded
 CLAUDE.md          @AGENTS.md, plus Claude-only notes
-docs/specs/        the living specs, the glossary included
+docs/spec.md       a small tool's one page; such a project has none of the folders below
+docs/specs/        the living specs: glossary.md, 01-product/, 02-requirements/, 03-tech/
 docs/changes/      one folder per change in flight; closed ones under archive/
 docs/adr/          decisions, one file each
-docs/discovery/    understanding, gray-area register, proposal register
-docs/engineering/  stack playbooks, area records (areas/), principles
-docs/handoff/      multi-agent protocol and board (only when used)
+docs/discovery/    questions.md, the gray-area register; proposals.md, the proposal register
+docs/engineering/  stack playbooks, area records (areas/), principles.md
+docs/handoff/      PROTOCOL.md and BOARD.md, only with more than one agent
 ```
 
 Every living document is reachable from `AGENTS.md` in two hops: `AGENTS.md` → its folder → the file.
 No folder has an index file, because the folder already is one: list it, read each file's header, or
 search for an id — it appears once, in the heading that defines it. An index would repeat those
-headers and drift from them. A change's plan index lists its steps and tasks, and a plan step links
+headers and drift from them. A change's plan index lists its parts and steps, and a plan step links
 the exact files the task needs, so an implementer reads a handful of small files instead of the whole
 bundle. That selective loading is where the token saving comes from.
 
@@ -52,11 +53,11 @@ bundle. That selective loading is where the token saving comes from.
 ## Headers, ids and links
 
 Every document opens with its title and a short header, so its first lines tell a reader whether to
-read on. A plan step is the one exception for status: its plan's progress table holds it.
+read on. A plan step is the one exception for status: its plan index holds it.
 
 ```markdown
 # Ordering — functional requirements
-Status: approved · Owner: lead · IDs: FR-010–FR-021
+Status: approved YYYY-MM-DD · IDs: FR-010–FR-021
 Summary: What customers and support agents can do with an order — place, change, cancel, view.
 Related: docs/specs/03-tech/domain/order.md · docs/specs/03-tech/flows/FL-03-cancel-order.md
 ```
@@ -105,22 +106,19 @@ Each file's header says what it holds; search for an id to find its definition.
   docs/specs/03-tech/architecture.md
 - Changes in flight: docs/changes/ (closed ones under archive/)
 - Decisions: docs/adr/
-- Product and technical context, as understood at gate 0: docs/discovery/understanding.md
 - Open questions and proposals: docs/discovery/questions.md, docs/discovery/proposals.md
 - How we write code here — stack playbooks, area records: docs/engineering/
 
-## Working mode
-<single agent | lead + coder> · Lead: <tool> · Coder: <tool>
-Size: <small | standard> · Architecture: <shape; style per module> — docs/adr/0001-<slug>.md
-Practices: <file merging, ADR form, when a change gets its own folder, mutation / architecture / load tests>
-Multi-agent: every agent starts at docs/handoff/PROTOCOL.md.
+## How the project is built
+Architecture: <shape; style per module> — docs/adr/0001-<slug>.md
+Agents: <each role and its tool> — every agent starts at docs/handoff/PROTOCOL.md
 
 ## Rules for this project
 - <the project's own non-obvious conventions, one line each>
 
 ## Engineering baseline
 Agents with the software-engineer and spec2code skills installed: use them.
-Every other agent: read docs/engineering/principles.md before changing anything.
+Every other agent: read docs/engineering/principles.md, where it exists, before changing anything.
 ```
 
 The baseline — asking, proposals, data egress, tests and the rest — lives in the skills, or in
@@ -129,8 +127,8 @@ where the project's own rules go: what agents may do in git or against a databas
 allowed, the runtime and test-framework choices, and any convention a reader cannot derive.
 
 Add each line when its target exists — no links to files nobody has written, and no `Commands` section
-until the commands exist. A value proposed to the user and not yet decided is written with
-`(proposed)`; one with no proposal yet has no line.
+until the commands exist, and no `Agents` line while one agent does everything. A value proposed to
+the user and not yet decided is written with `(proposed)`; one with no proposal yet has no line.
 
 ## CLAUDE.md template
 
@@ -138,8 +136,7 @@ until the commands exist. A value proposed to the user and not yet decided is wr
 @AGENTS.md
 
 ## Claude Code
-- Skills, where installed: software-engineer (always), spec2code (specs, plans, reviews, multi-agent
-  work).
+- Skills, where installed: software-engineer (always), spec2code (specs, plans, reviews, handoffs).
 - <Claude-only notes: MCP servers to prefer, plan-mode areas, permission notes.>
 ```
 
@@ -154,20 +151,21 @@ reliable — it may never open the file. On Windows, use the import, not a symli
   tools disagree about precedence, so a nested file must never contradict its parent. Pair it with a
   one-line `CLAUDE.md` (`@AGENTS.md`) so Claude Code loads it too.
 - **A tool that does not read `AGENTS.md`** — some IDE chat integrations read only their own
-  instructions file — gets a short shim in that file, pointing to `AGENTS.md` and, in multi-agent work,
+  instructions file — gets a short shim in that file, pointing to `AGENTS.md` and, where it exists,
   to `docs/handoff/PROTOCOL.md`. Check the tool's current documentation for which file it reads.
 
 ## Engineering principles for agents without these skills
 
-At setup, write `docs/engineering/principles.md`, under 200 lines, distilled from software-engineer
-for this project — the one home of the baseline for any agent without these skills, in any tool, on
+When an agent without these skills will work on the project, and once its architecture is decided,
+write `docs/engineering/principles.md`, under 200 lines, distilled from software-engineer for this
+project — the one home of the baseline for any agent without these skills, in any tool, on
 any machine, since `AGENTS.md` does not repeat it. Fill it from software-engineer's `SKILL.md`,
 opening a reference only for a heading the core does not cover. Record the date and the skill it
 came from, and refresh it when the skill changes.
 
 ```markdown
 # Engineering principles
-Status: current · Distilled from: software-engineer, YYYY-MM-DD · Owner: lead
+Status: current · Distilled from: software-engineer, YYYY-MM-DD
 Summary: The rules every agent follows on this project, whatever tool it runs in.
 
 ## Non-negotiables            ask instead of guessing; no silent behaviour change; propose, never

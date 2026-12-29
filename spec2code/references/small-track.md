@@ -1,46 +1,55 @@
 # Small track
 
-**Goal:** a script, a utility or a one-job tool gets one page that says what it is, what it must do
-and how it is built — and nothing more. The pipeline is for a product built to last; on a small tool
-its weight gets the method abandoned.
+**Goal:** the user says what they want, and gets it. One page records it, one approval starts it, and
+nothing else stands between the request and the working tool.
 
-For a small-track project this file replaces the phase files — product, requirements, tech spec,
-plan, review and changes. `setup.md` still applies for the size, `AGENTS.md` and `CLAUDE.md`; its
-operating-mode question, architecture decision, `principles.md` and docs skeleton do not.
+This file replaces every stage file for small work: no outline, foundation, plan, registers, ADRs or
+review files.
 
 ## Contents
 - When it applies
-- The page
 - How it runs
-- What it leaves out
+- The page
 - What never relaxes
 - Outgrowing it
 
 ## When it applies
 
-Propose the small track at setup when all of these hold; otherwise the project is standard:
+Take it for anything the user wants small and fast — a script, a utility, a one-job tool, a quick
+project — when what it must do fits one page. Take it without asking: say in one line that you are
+treating it as small. The user can always choose the full flow, or choose this one for something
+larger.
 
-- it is one program that does one job, and its whole description fits one page;
-- it is run by its owner or a few people, not offered to users as a product;
-- it carries no regulatory, contractual or audit obligation;
-- it is not expected to grow into a maintained product.
+Two signs say it is not small, whatever its length: other people will depend on it as a product, or it
+carries a legal, contractual or audit duty. Then say so and let the user choose.
 
-The user decides, and `AGENTS.md` records it under "Working mode" (`Size: small`). The small track
-runs with one agent, so the operating mode is not asked; a project that wants a lead and a coder
-takes the standard track. A small but real application — several capabilities, its own data, users
-who depend on it — is standard, with the lighter practices `setup.md` offers: merged files and
-short ADRs.
+## How it runs
+
+1. **Understand the request.** Ask only about a gray area where a wrong guess would give the user the
+   wrong tool, or is costly to undo — deleting or overwriting data, spending money, sending something
+   to other people. Decide everything else yourself. A clear request gets no questions.
+2. **Write the page**, `docs/spec.md`, from what the user said and what the repository holds.
+3. **Explain it in the conversation, and stop once.** In a few lines: what you understood the user
+   wants, what it will do and will not do, how you will build it, and what you assumed. Link the page.
+   The user approves from your explanation alone or reads the page first — either is enough — or
+   corrects it. Put the corrections in the page. No code is written before the yes.
+4. **Build it**, verifying each item under "What it must do" as it says.
+5. **Review your own work** (software-engineer `review.md`), security included, and fix what you find.
+6. **Report**: what works and how to run it, what each check showed, and anything you could not check.
+
+**A later change** edits the page and the code together, after the same short explanation and yes. An
+idea beyond the page is one line in the report, and is built only after the user's yes.
 
 ## The page
 
-One file, `docs/spec.md`, kept to about a page and never past 150 lines:
+Kept to about a page, and never past 150 lines. Leave out a section that has nothing to say.
 
 ```markdown
 # <Project>
-Status: draft | approved · Updated: YYYY-MM-DD
+Status: draft | approved
 
 ## What it is
-Two to four sentences: what it does, for whom, and why.
+Two to four sentences: the problem, what the tool does about it, and for whom.
 
 ## What it must do
 1. <one behaviour, in one sentence> — checked by: <the test, or what to run and what to see>
@@ -56,57 +65,27 @@ reads and writes.
 What happens when an input is bad or something it depends on is down; the secrets and personal data
 it handles, and where they live.
 
-## Steps
-- [ ] <step> — check: <the command or procedure, and the expected result>
-
 ## Assumptions
-What the agent decided without asking, for the user to confirm or correct.
+What you decided without asking.
 ```
 
+- **What before how**, here too: "How it is built" follows from "What it must do".
 - **Every item under "What it must do" names its check.** An item nobody can check is a wish.
-- **Versions, libraries and checks follow software-engineer**: `modern-practices.md` for what "How
-  it is built" pins, `testing.md` for each check.
-- **The page holds each choice with its reason**; there are no decision records beside it.
-- **No `TBD`.** A point still open is an assumption on the page or a question to the user.
-- **Steps are build steps.** The self-review is not one; it is step 4 of "How it runs".
-- **`AGENTS.md` holds** the purpose, the commands, a link to the page, the working mode (`single
-  agent · Size: small`), the project's own rules and the baseline line for agents with the skills —
-  and none of the template's folder links, its architecture entry or its line for agents without
-  them (software-engineer `project-knowledge.md`).
-
-## How it runs
-
-1. **Draft the page** from what the user said and what the repository holds. Ask first only what
-   blocks the draft — what the tool is, or who it is for; list everything else you decided under
-   *Assumptions*. The sweep (software-engineer "Resolving ambiguity") still runs; that section is
-   its record, and no discovery file is written.
-2. **One stop.** Present the page with the question for the project's own rules (`setup.md`) and at
-   most four others still open — the ones that would change the page most; the rest stay
-   assumptions. The user answers, confirms or corrects the assumptions and approves it; the answers
-   go into the page, and no code is written before that.
-3. **Build it step by step**, in order. Verify each step as it says, then tick it with one line of
-   result — what ran and what it showed.
-4. **Review your own work before reporting** (software-engineer `review.md`), security included.
-   Fix what you find, and say what you checked and what you could not.
-5. **A later change** edits the page and the code together.
-
-## What it leaves out
-
-Requirement ids and the traceability matrix, ADRs, change folders, review files, the question and
-proposal registers, the playback file and `docs/engineering/`. Questions are asked in
-the conversation and their answers written into the page. An idea beyond the page goes into the
-report as a proposal, and is built only after the user's yes.
+- **Versions, libraries and checks follow software-engineer**: `modern-practices.md` for what is
+  pinned, `testing.md` for each check.
+- **`AGENTS.md`** gets the purpose, the commands and a link to the page, and `CLAUDE.md` its
+  `@AGENTS.md` line, so the next session finds them. A single script needs neither.
 
 ## What never relaxes
 
-Size removes documents and stops, never scrutiny (`setup.md`, "Size is not stakes").
-software-engineer applies in full: ask instead of guessing, test the rules that are hard to get
-right, treat security as part of correctness, keep confidential data out of remote tools, and verify
-before reporting.
+Being small removes documents and stops, never scrutiny. software-engineer applies in full: ask instead
+of guessing where it matters, test the rules that are hard to get right, treat security as part of
+correctness, keep confidential data out of remote tools, and verify before reporting. A small tool that
+moves money still gets full tests on its money rules and a security review.
 
 ## Outgrowing it
 
-When the list under "When it applies" stops holding — a second job, users who depend on it, data
-others rely on — say so and propose the standard track. With the user's yes, run setup as for any
-standard project; the page's sections become the first drafts of the product spec, the requirements
-and the tech spec, and their phase files apply from then on.
+When it gains a second job, users who depend on it, or data others rely on, say so and propose the full
+flow. With the user's yes, it is an existing project (`setup.md`, "Existing projects"): the page's
+content moves into `docs/specs/` as the tool is today, the page is deleted, and the next addition is
+its first change.

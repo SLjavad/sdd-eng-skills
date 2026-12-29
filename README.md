@@ -13,17 +13,20 @@ back to plain project files for tools that don't.
 
 ## Quick start
 
+You need Git — or the repository as a ZIP — and, on macOS and Linux, bash. Windows needs nothing else.
+
 ```bash
 git clone https://github.com/SLjavad/sdd-eng-skills.git
 cd sdd-eng-skills
 ```
 
-| Windows | macOS / Linux |
-|---|---|
-| `.\install.cmd` | `./install.sh` |
+| | Windows | macOS / Linux |
+|---|---|---|
+| **See what it would do** — writes nothing | `.\install.cmd --dry-run` | `./install.sh --dry-run` |
+| **Install, or update after a `git pull`** | `.\install.cmd` | `./install.sh` |
 
-Start a new session in your agent tool, and the skills are there. Add `--dry-run` to see every file the
-installer would touch, without writing anything.
+Then start a new session in your agent tool and ask which skills it has: `software-engineer` and
+`spec2code` should be listed. Your tool can stay open while you install.
 
 ## What you get
 
@@ -43,57 +46,58 @@ installer would touch, without writing anything.
 - **Has a procedure** for debugging, for performance investigation and for safe refactoring, plus code
   review and ADRs.
 
-### `spec2code` — spec first, for a new project or a major feature
+### `spec2code` — spec first, without the paperwork up front
 
-- **One phase at a time**: discovery of every gray area → product spec → numbered, testable
-  requirements with a traceability matrix → tech spec with ADRs and a stack playbook → a stepwise
-  plan → review.
-- **You decide** the size, architecture and practices at setup, and approve each phase at its gate. No
-  code is written before the plan — or the small track's page — is approved, except a walking skeleton
-  once you approve the stack and architecture.
-- **Lean specs**: each fact written once, detail only where an implementer would otherwise guess wrong,
-  and only for the release being built — no stack or code detail in the spec.
-- **A small track** for a script or a one-job tool: one page, one approval.
+1. **Business outline** — the problem, the users, the scope and the questions that are expensive to get
+   wrong. No technology is discussed yet. *You approve.*
+2. **Technical foundation** — architecture, stack and main data model, chosen from what you approved.
+   *You approve.*
+3. **Skeleton** — a thin running version of the whole structure.
+4. **One part at a time** — detail it, design it, build it, review it, show it. You answer one short
+   message per part, and the specs grow with the code.
+5. **Close** — the whole release is checked end to end, and the specs describe the real system.
+   *You accept.*
+
+- **Few questions at a time**: only what changes the foundation or the part in hand; the rest wait for
+  their part.
+- **Small tools stay small**: say what you want, read a short summary, approve it, get the tool. One
+  page records it.
+- **Your team of agents**: one, or as many as you like, in the roles you give them. They work together
+  through files.
+- **Traceable**: numbered, testable requirements linked to design, steps and tests; decisions kept as
+  ADRs.
 - **Living specs**: a later feature is a change folder, merged into the specs when you accept it.
-- **One agent, or a lead and a coder** that work together through files.
 
 `spec2code` builds on `software-engineer` and links to it as `../software-engineer/`, so the two
 sit side by side — the installer takes care of that.
 
-## Using them
+## How to use them
 
-| When you are… | What happens |
-|---|---|
-| Designing, coding, testing, debugging, refactoring, speeding up or reviewing code | `software-engineer` applies throughout |
-| Starting a new project or a major feature | `spec2code` asks whether you work with one agent or several, proposes the size, architecture and practices for you to decide, then stops for your approval at every gate |
-| Writing a script or a one-job tool | `spec2code` takes the small track: one agent, one page, one approval |
+There are no commands to learn. Say what you want; most tools load the right skill by themselves.
 
-Most tools load a skill by themselves when your request matches it. If yours doesn't, ask by name:
-*"Use the spec2code skill to start this project."*
+| You want to… | Say, for example | What happens |
+|---|---|---|
+| Work on code | *"The checkout total is wrong when a coupon is used. Find out why."* | `software-engineer` applies: it reads the project, asks if something is unclear, fixes the cause, tests it and reports what it checked |
+| Start a project or a major feature | *"Use spec2code: I want a booking system for a small clinic."* | It asks about the problem first, never the technology. You approve the outline, then the foundation, then answer one message per part |
+| Get a small tool | *"I need a script that merges these CSV files."* | A short summary of what it understood, your yes, then the tool |
+| Change a project that has specs | *"Let patients move a booking themselves."* | A small change updates the spec and the code together. A larger one gets its own change folder and the same flow, smaller |
+| Work with several agents | *"Use three agents: a lead, a coder and a reviewer."* | It writes the shared protocol into the project. You start each agent, and each one ends its turn with the prompt for the next |
+| Continue later | *"Continue the project."* | A new session, or another tool, picks up from the files |
 
-## Installation
+If your tool doesn't load a skill by itself, name it, as in the second row.
 
-**You need** Git, or the repository as a ZIP; on macOS and Linux, bash — Windows needs nothing else.
+## Installation details
+
 Projects whose integration tests run their real dependencies also need Docker, or another runtime
-Testcontainers supports.
-
-1. **Get it** — `git clone https://github.com/SLjavad/sdd-eng-skills.git`
-2. **Preview** — `.\install.cmd --dry-run` on Windows, `./install.sh --dry-run` elsewhere. It lists
-   every file it would add, update or remove, and writes nothing.
-3. **Install** — the same command without `--dry-run`. On Windows you can also double-click
-   `install.cmd`.
-4. **Check** — start a new session and ask which skills it has: `software-engineer` and `spec2code`
-   should be listed.
-
-There is no need to close your agent tool first; the skills load in the next session.
-**To update**, run `git -C sdd-eng-skills pull`, then the installer again.
+Testcontainers supports. On Windows you can also double-click `install.cmd`.
 
 <details>
 <summary><b>Where it installs, and why it is safe to run again</b></summary>
 
 - **Where** — `~/.claude/skills/`; also `~/.agents/skills/` when Codex, Cursor or Gemini CLI is
   installed, and `~/.copilot/skills/` when GitHub Copilot is. Set `CLAUDE_CONFIG_DIR` to install into
-  another Claude Code folder.
+  another Claude Code folder. Cursor and VS Code read `~/.claude/skills/` too, so they may list a skill
+  twice; the copies are the same.
 - **Backed up** — every file it replaces or removes is first copied to
   `~/.claude/backups/sdd-eng-skills/<date-time>/`. To undo a change, copy the file back.
 - **Repeatable** — it changes only what differs, and says "Already up to date" when nothing does.
@@ -160,7 +164,7 @@ Copy the two skill folders into the tool's skills folder:
 | Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/skills/` or `.agents/skills/` |
 
 `~/.agents/skills/` is shared by Codex, Cursor and Gemini CLI, and a project's `.agents/skills/` by all
-four non-Claude tools. These locations were checked in September 2026; tools move fast, so check your
+four non-Claude tools. These locations were checked in December 2026; tools move fast, so check your
 tool's documentation if one doesn't work.
 
 - **A tool that supports Agent Skills** — its documentation mentions "Agent Skills" or `SKILL.md`:
@@ -170,17 +174,17 @@ tool's documentation if one doesn't work.
 
   ```markdown
   ## Engineering baseline
-  Before any task, read .agents/skills/software-engineer/SKILL.md and follow it. For specs, plans,
-  reviews or multi-agent work, also read .agents/skills/spec2code/SKILL.md. Open the reference
-  files they point to only when the task needs them.
+  Before any task, read .agents/skills/software-engineer/SKILL.md and follow it. For a new project, a
+  major feature, a small tool, a project with specs, or work shared between agents, also read
+  .agents/skills/spec2code/SKILL.md. Open the reference files they point to only when the task needs
+  them.
   ```
 
 - **A tool that reads only its own instruction file**: put the same lines there, or one line telling it
   to read `AGENTS.md` first.
 
-A project set up with `spec2code` also gets `docs/engineering/principles.md` — the rules distilled for
-any agent that works on it without the skills. A small-track project does not; one agent with the
-skills works on it.
+When an agent without the skills will work on a `spec2code` project, the project also gets
+`docs/engineering/principles.md` — the rules distilled for it.
 
 </details>
 

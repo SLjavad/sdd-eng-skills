@@ -1,6 +1,6 @@
 # Code review lenses
 
-How to judge code — your own before reporting, or anyone's on request. spec2code's review phase runs
+How to judge code — your own before reporting, or anyone's on request. spec2code's part review runs
 these lenses too, after checking the code against the spec.
 
 ## Contents

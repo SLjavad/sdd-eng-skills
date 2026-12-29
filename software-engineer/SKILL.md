@@ -54,8 +54,8 @@ names.
 | Reviewing code, yours before reporting or anyone's | `references/quality/review.md` |
 | Making or recording a significant decision | `references/project/decision-records.md` — ADRs, area records |
 | Setting up a project, its docs, or its `AGENTS.md` | `references/project/project-knowledge.md` |
-| Starting a new project or a major feature | the `spec2code` skill |
-| Changing a project that has living specs (`docs/specs/`) | the `spec2code` skill — a small change amends the living specs in the same edit; anything larger opens a change folder |
+| Starting a new project, a major feature or a small tool | the `spec2code` skill, where it is installed |
+| Changing a project that has specs (`docs/specs/`, or a small tool's `docs/spec.md`) | the `spec2code` skill — a small change amends the spec in the same edit as the code; anything larger opens a change folder |
 
 ## Non-negotiables
 
@@ -104,11 +104,11 @@ exactly; where a project sets none on something risky or hard to undo, ask befor
 
 ## The product pass
 
-**For a new project or a major feature, use the `spec2code` skill instead of this pass.** What follows
-is the compressed version, for a change that does not warrant it — answered before designing, in your
-head or in the report; it is the phase most often skipped. If a quality target the change depends on
-— how fast, how available, how secure — is a number nobody has stated, ask for it; where the project
-has living specs, record it there as a requirement.
+**For a new project, a major feature or a small tool, use the `spec2code` skill instead of this pass**,
+where it is installed. What follows is the compressed version, for a change that does not warrant it —
+answered before designing, in your head or in the report; it is the phase most often skipped. If a
+quality target the change depends on — how fast, how available, how secure — is a number nobody has
+stated, ask for it; where the project has living specs, record it there as a requirement.
 
 1. **Who uses this, and what do they do with the result?** A change with no named consumer is a
    change with no acceptance criteria.
@@ -138,7 +138,7 @@ Before planning a change in an area, build an accurate picture of it. Cheapest f
 - **Use a code-graph or index tool if the project has one** — callers, callees, impact — before text
   search; it answers "who calls this" and "what breaks if I change it" directly. Fall back to text
   search for literals, configs, and anything the graph does not cover.
-- **Establish the architecture** before you add a reference: the size, shape and practices in
+- **Establish the architecture** before you add a reference: the shape and style in
   `AGENTS.md` and its ADR, which way is inward, where the composition root is. Where none is recorded,
   work at the project's existing weight — new document sets, test kinds or tools only as proposals. A
   change that points a dependency the wrong way is architecture damage that compiles.
@@ -222,18 +222,19 @@ proposed again.
 
 ## Resolving ambiguity
 
-**Sweep both sides before you start.** Product: who, for what, the rules and their exceptions, edge
-cases, failure behaviour, volumes, constraints, what done looks like. Technical: existing systems and
-data, contracts, versions, environments, quality targets, security and compliance, operations. Every
-item ends up known, decided by you and stated, or asked.
+**Sweep both sides before you start, the product first** — a technical choice made before the problem is
+understood is a guess; in a spec2code project, the technical side waits for its foundation. Product:
+who, for what, the rules and their exceptions, edge cases, failure behaviour, volumes, constraints, what
+done looks like. Technical: existing systems and data, contracts, versions, environments, quality
+targets, security and compliance, operations. Every item ends up known, decided by you and stated, or
+asked.
 
 **Ask when two reasonable readings lead to materially different work.** Otherwise decide, state the
 call, and move on.
 
 **Decide yourself** — a conventional default exists (a timeout, a page size, a limit), the codebase
 already answers it, it is reversible and cheap, or it is a matter of taste inside your own
-implementation. Making a routine call and naming
-it is senior behaviour; escalating it is not.
+implementation. Making a routine call and naming it is senior behaviour; escalating it is not.
 
 **Ask, with options** — use the project's question mechanism (`AskUserQuestion` where available) and
 present the real alternatives with their trade-offs and your recommendation:

@@ -1,7 +1,10 @@
-# Phase 2 — Requirements
+# Requirements
 
 **Goal:** the product spec's prose turned into numbered, testable requirements that the tech spec
 satisfies, the plan implements, and the review checks. These are the files everything downstream cites.
+
+**They are written in two moments**: the key ones with the business outline, the rest with the part that
+needs them. Never write out the requirements of a part that is not next.
 
 **Hard rule: requirements are derived, not invented.** Every functional requirement traces to a
 capability or journey in the product spec. If you are writing one with no origin there, either the
@@ -14,6 +17,7 @@ names a table, framework or algorithm, it is in the wrong document.
 Write to `docs/specs/02-requirements/` — or, for a later change, as requirement deltas (`changes.md`).
 
 ## Contents
+- At the outline, and with each part
 - The files
 - IDs are permanent
 - Functional requirements
@@ -21,13 +25,26 @@ Write to `docs/specs/02-requirements/` — or, for a later change, as requiremen
 - How requirements get verified
 - The traceability matrix
 - Done when
-- Then stop
+
+## At the outline, and with each part
+
+**At the outline**, `overview.md` holds only the key requirements: what the user decided under "The
+expensive questions" (`product-spec.md`), each as a numbered requirement — usually three to eight, most
+of them NFRs, plus a rule that binds the whole product, such as "a branch never sees another branch's
+customers". They drive the architecture and the stack, so each needs its number or its exact rule now.
+The user approves them with the outline.
+
+**With each part**, the requirements of its capabilities: every functional requirement in full, and any
+quality that part needs. The user approves them through the part's brief (`plan.md`).
+
+**Before the first release is accepted**, every NFR category below has either a requirement or a reason
+it does not apply (`changes.md`, "The release check").
 
 ## The files
 
 | File | Holds |
 |---|---|
-| `overview.md` | Counts by priority; the architecturally significant NFRs; NFR conflicts and how each was resolved; the security verification level chosen |
+| `overview.md` | The key requirements; NFR conflicts and how each was resolved; the security verification level chosen |
 | `functional/<capability>.md` | The FRs for one capability (`C-NN`); split by sub-capability past 300 lines |
 | `non-functional/<category>.md` | NFRs by category; small categories may share a file |
 | `traceability.md` | The matrix; split by capability past 300 lines — each row still lives in exactly one place |
@@ -47,7 +64,7 @@ criteria are its key examples.
 
 ```markdown
 ### FR-014 — Free cancellation window
-Source: C-03, J-02 (docs/specs/01-product/capabilities.md) · Priority: Must · Actor: Customer
+Source: C-03, J-02 (docs/specs/01-product/overview.md) · Priority: Must · Actor: Customer
 Status: proposed | approved | retired
 
 **Statement.** When a customer cancels an order more than 24 hours before its dispatch, the system
@@ -122,8 +139,9 @@ evaluation set:
 
 ## Non-functional requirements
 
-Work the categories below. For each, either write requirements or write "not applicable" with a
-reason — silence reads as oversight and is the most common way an NFR is discovered in production.
+Use the categories below as a checklist, at the outline for what is expensive to change and at each part
+for what that part needs. By the release, each has requirements or "not applicable" with a reason —
+silence reads as oversight and is the most common way an NFR is discovered in production.
 
 Performance · Scalability · Availability and reliability · Security · Privacy and compliance ·
 Observability · Maintainability · Usability and accessibility · Internationalisation · Compatibility
@@ -140,8 +158,7 @@ system>, it shall <response>, measured as <number, unit, condition>.
 
 **Measurement.** How it is measured, with what, observed where.
 
-**Verification.** test | evaluation | probe | exercise | structural check | dedicated plan | not
-verified — see below.
+**Verification.** One method, as for a functional requirement.
 
 **Known defect.** Only while one exists, as for a functional requirement.
 ```
@@ -158,38 +175,35 @@ declared met by whoever is asked. Convert or delete:
 | "Must be secure" | Meets the chosen OWASP ASVS level for the listed requirement ids; no credential, token or payment field appears in any log or client response, verified by tests over captured logs and every response contract |
 | "Must be maintainable" | Every pricing rule has an automated test; a new product type needs no change to existing rule classes |
 
-**Security gets a level, not an adjective.** Choose the OWASP ASVS verification level with the user —
-the middle level suits most applications that hold personal data or move money — and cite the ASVS
-requirement ids the threat model's mitigations rely on, alongside the product's own security
-requirements.
+**Security gets a level, not an adjective.** Propose the OWASP ASVS verification level with the
+foundation, from the data and money the outline names — the middle level suits most applications that
+hold personal data or move money — and cite the ASVS requirement ids the threat model's mitigations
+rely on, alongside the product's own security requirements.
 
 **Name the conflicts.** NFRs contradict each other — latency against consistency, auditability against
 data minimisation, cost against redundancy. A pair that cannot both hold is a decision, not an
 oversight: record both ids, which one wins, and what the loser is relaxed to. Discovering that trade
 during implementation means rebuilding.
 
-**Flag the architecturally significant ones.** Usually two to five NFRs actually drive the stack and the
-shape of the system; the rest are satisfied by ordinary care. Mark them in `overview.md`, because the
-stack ADRs have to cite them by id — that is what stops the stack being chosen on preference.
+**The key requirements are the architecturally significant ones.** The stack and architecture ADRs cite
+them by id — that is what stops the stack being chosen on preference. One that a later part turns up is
+added to `overview.md` and checked against the foundation at once.
 
 ## How requirements get verified
 
-**Every requirement carries a `Verification` field — functional and non-functional alike** — naming
-one method: test | evaluation | probe | exercise | structural check | dedicated plan | not verified.
-What each proves and what it records is in software-engineer's `references/quality/testing.md`
-("Choosing the verification method"); choose the strongest that can run. A requirement nobody can
-show is met is indistinguishable from one that is not, and a structural check on an FR usually means
-the requirement is not testable as written.
+**Every requirement, functional or not, names one verification method.** What each proves and what it
+records is in software-engineer's `references/quality/testing.md` ("Choosing the verification method");
+choose the strongest that can run. A requirement nobody can show is met is indistinguishable from one
+that is not, and a structural check on an FR usually means the requirement is not testable as written.
 
 **An FR whose only verification is "the code looks right" is unverified.** Reading an implementation and
 agreeing with it is not evidence about behaviour.
 
 ## The traceability matrix
 
-`traceability.md`, initialised here with every requirement; the tech spec and the plan fill in their
-columns, and nothing changes it during implementation but a logged plan amendment that moves a
-requirement to another step. From CH-002 on, each change keeps the same table for the items it adds
-or modifies in its own delta file, and merges those rows here at close.
+`traceability.md` starts with the key requirements and gains each part's rows when that part is
+detailed; its design and its plan steps fill in the other columns. A change that writes deltas keeps the
+same table for its own items in its delta file, and merges those rows here at close (`changes.md`).
 
 ```markdown
 | ID | Requirement | Priority | Tech spec | Plan step |
@@ -212,29 +226,23 @@ What the matrix is *for* — read it, do not just maintain it:
 
 Each fact lives in one place. Copies drift, and a drifted coverage matrix is worse than none because it
 reports coverage that does not exist. So nothing is recorded twice: the requirement holds its lifecycle
-status and its verification *mechanism*; the matrix holds where it is designed and planned; the progress
-table holds the step's status; the verification *result* is recorded once, with the step (`plan.md`).
+status and its verification *mechanism*; the matrix holds where it is designed and planned; the plan
+index holds the step's status; the verification *result* is recorded once, with the step (`plan.md`).
 A requirement whose step is done but whose result does not show its criteria met is unproven, whatever
 the code looks like.
 
 ## Done when
 
-- Every product-spec capability maps to at least one FR, and every FR traces back to one.
+For the outline: every expensive question that applies has its key requirement, with a number or an
+exact rule. For a part, before its brief:
+
+- Each capability in the part maps to at least one FR, and every FR traces back to a capability.
 - Every FR has a testable statement, one to three acceptance criteria, a stated failure behaviour, and
   a verification mechanism.
 - Every NFR has a target number, a measurement method, a verification approach, and a priority with
   its reason.
-- `Must` is what release 1 cannot ship without. If more than about 70% of the requirements are `Must`,
-  propose a cut — which to move to a later release, and why — before the gate.
-- The security level is chosen and the applicable security requirements are listed.
-- Every NFR category is either populated or explicitly marked not applicable.
-- NFR conflicts are named with a decided winner, and the architecturally significant NFRs are flagged.
-- The matrix lists every id, with downstream columns empty and ready.
-- No `TBD`, no unmeasurable NFR, no unresolved `Q-` citation in an approved file.
-
-## Then stop
-
-Present the FR and NFR counts by priority, the conflicts and how they were resolved, the
-architecturally significant NFRs, the `assumed` entries and every open question. Get approval before
-the tech spec — it is built to satisfy these files, so an unapproved requirement set produces a tech
-spec that has to be redone.
+- `Must` is what the release cannot ship without. If nearly everything is `Must`, propose a cut — which
+  to move to a later release, and why.
+- NFR conflicts are named with a decided winner.
+- The matrix lists every id of the part.
+- No `TBD`, no unmeasurable NFR, no `open` question cited.

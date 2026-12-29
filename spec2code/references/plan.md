@@ -1,82 +1,119 @@
-# Phase 4 — Implementation plan
+# Stage 4 — Parts: detail, build, show
 
-**Goal:** an ordered list of steps an implementer works through in sequence, where each step produces
-something verifiable and the project is in a working state at the end of every one.
+**Goal:** the product grows one working part at a time. Each part is specified just before it is built,
+ends with something the user can try, and leaves the specs truer than it found them.
 
-**Hard rule: the plan makes no new decisions.** It orders work the tech spec already specified. If a
-step needs a decision, the tech spec is incomplete — go back and fix it there, then return. A plan that
-decides things is a tech spec pretending to be a schedule.
+**Hard rule: the plan makes no new decisions.** It orders work the part's requirements and design
+already settled. If a step needs a decision, go back and settle it there.
 
 A plan belongs to a change: write it to `docs/changes/CH-NNN-<slug>/plan/` — `README.md` as the plan's
-index, and one file per step in `steps/S-NN-<slug>.md`, or, where the project's practices merge files,
-each step as a section of the index.
-
-**Every step cites the requirement ids it implements**, and you fill in the traceability columns that
-make an unimplemented `Must` visible — see "Done when".
+index, with each step as a section of it, or as its own file in `steps/S-NN-<slug>.md` once the index
+would pass 300 lines or more than one agent works on the project.
 
 ## Contents
-- How to order steps
+- Cut the work into parts
+- The loop of one part
+- The brief
+- The result
+- Steps inside a part
 - Step template
 - Verification is per step and must be real
 - The plan index
 - Keep it alive
-- Done when
-- Then stop and hand off
 
-## How to order steps
+## Cut the work into parts
 
-**Vertical slices, not horizontal layers.** "All entities, then all repositories, then all services"
-leaves nothing verifiable until the end and hides integration problems until they are expensive. Prefer
-one capability working end to end, then the next.
+A **part** is the smallest piece of the product a user can try and judge: one capability working end to
+end, or a thin first version of a large one. Never a layer — "all the tables" shows nothing.
 
-**The first step stands on a skeleton that runs.** Where the walking skeleton was built during phase 3
-(`tech-spec-structure.md`), the first step builds on it and never rebuilds it. Otherwise the first
-step is the skeleton — whichever of these the project has: project structure, wiring, configuration,
-a health check, the integration-test infrastructure (containers up, reset working), the architecture
-tests — and one trivial path proving the stack works. Everything after it has somewhere to land.
+- **The order is proposed with the foundation**, as the plan index's first content: first the part with
+  the most risk or the most unknowns on the main journey, while it is cheap to discover the outline was
+  wrong; then what the main journey depends on; then the supporting capabilities; then hardening.
+- **Every capability of the release belongs to a part**, and so does bringing over existing data where
+  the outline asks for it. One that belongs to none is work nobody planned.
+- **Only the next part is detailed.** The later ones are one line each, and their order may change
+  whenever the user wants. With several agents, one may detail the next part while another builds the
+  current one — never further ahead than that.
+- **A part needing more than about six steps is two parts.**
 
-**Then, in this order of preference:** the flow with the most risk or the most unknowns first, while
-there is time to discover the spec was wrong; then the flows the primary journey depends on; then
-secondary capabilities; then hardening.
+## The loop of one part
 
-**Each step independently verifiable.** If a step's result can only be checked after two more steps, the
-boundaries are wrong. Merge them or move the verification.
+1. **Collect** what the register deferred until this part, and what earlier parts taught.
+2. **Detail** what it must do: its requirements and the product side of its capabilities
+   (`requirements.md`; `product-spec.md`, "What each part adds").
+3. **Design** only what it adds (`tech-spec-structure.md` and `tech-spec-behaviour.md`, the sections it
+   needs), and check it against the "Quality bars".
+4. **Check for the expensive.** Run "The expensive questions" (`product-spec.md`) over the part once
+   more. A new one, or a conflict with the outline or the foundation, is raised before anything else —
+   on its own, with what it would change.
+5. **Write the steps**, then **send the brief**, in the message that shows the result of the part before
+   it, and wait for the answer.
+6. **Build** step by step, verifying each.
+7. **Review** the part (`review.md`) and fix what blocks.
+8. **Mature the specs**: correct whatever the part proved wrong or incomplete in the outline, the
+   foundation, the glossary and the playbook, as the skill's "Amending an approved spec" says.
+9. **Show the result.** Run steps 1 to 5 for the next part first, so its brief goes in the same message.
+   After the last part, the release check comes instead (`changes.md`).
 
-**One session per step.** A step should be completable and verifiable in one focused sitting — and, in
-multi-agent mode, it is exactly one task: the step is the coder's instruction, and its task folder holds
-the reports and reviews. A step estimated at several days is several steps.
+## The brief
 
-**No step contains "and also".** A step that implements a feature and refactors something else and adds
-logging is three steps, and its verification cannot fail cleanly.
+One message in the conversation, short enough to answer in a few minutes:
 
-**Dependencies stated, not implied.** The progress table names, for each step, which steps must be
-complete first and whether it can run in parallel with others (disjoint files, no dependency), so an
-implementer can see what is parallelizable and what is not.
+- **What this part will let the user do**, in their words, and what it leaves for later — with a quick
+  sketch of any new screen, since a layout is far cheaper to correct before it is built.
+- **The rules as understood**, with one worked example where numbers or money are involved.
+- **The questions** — at most four, each with options and a recommendation.
+- **What was assumed**, so a wrong assumption can be corrected.
+- **Anything decided in the design that is theirs to decide**: a new dependency, a change to a contract,
+  stored data or security, an ADR.
+- **At most a few proposals** that belong to this part.
+- **Links** to the requirements, the design and the steps, for whoever wants the detail.
 
-**Closing is not a plan step.** After the last step comes the change's review (phase 6), then the
-user's acceptance, then the close (phase 7, `changes.md`): merge the deltas into the living specs and
-archive the folder. The plan's last step leaves everything the review needs in place.
+The answer approves the part's requirements and design as corrected. A part with no questions still
+gets a brief and a yes; it is just shorter.
+
+## The result
+
+- **What works now, and how to try it**: the command, the page, the account to use.
+- **What was verified and what it showed**, and what could not be verified.
+- **What differs from the brief**, and why.
+- **What the user must decide**, if anything.
+
+The user accepts it or says what is wrong. A correction inside the part's scope is fixed before the next
+part; a new wish becomes a later part or a proposal.
+
+## Steps inside a part
+
+- **The first step of the project is the skeleton** (`tech-spec-structure.md`, "The skeleton"). Every
+  later step builds on it.
+- **Each step is independently verifiable** and leaves the project working. If a step's result can only
+  be checked after two more steps, the boundaries are wrong.
+- **One session per step.** With more than one agent, it is also exactly one handoff.
+- **No step contains "and also".** A step that implements a feature and refactors something else is two
+  steps.
+- **Every step cites the requirement ids it implements**, and the matrix's Plan step column is filled in
+  as the steps are written.
+- **Dependencies are stated**: which steps must be complete first, and which can run in parallel —
+  disjoint files, no dependency.
 
 ## Step template
 
-Every step, in its own file or its own section. Its status and its place in the order live only in
-the progress table, so the step itself holds neither, and the step does not change during development
-except by a logged amendment.
+Its status and its place in the order live only in the plan index, so the step itself holds neither,
+and it does not change during development except by a logged amendment. One agent building its own steps
+may leave out any field that would only repeat the design it has just written — never *Verification*,
+*Tests* or *Files in scope*.
 
 ```markdown
 # S-NN — <imperative title>
 Implements: <FR/NFR ids> · Spec: <tech spec files this builds>
 Summary: <one line: what this step delivers>
 
-**Goal.** One sentence: what exists after this that did not before.
-
 **Files in scope.** The paths to create or modify — nothing outside them without a question.
 
-**Read first.** The exact spec files this step needs — at most six. An implementer reads these, not the
-whole bundle.
+**Read first.** The exact spec files this step needs — at most six.
 
 **Details.** What specifically to build, referencing spec files rather than restating them. Anything the
-implementer would otherwise have to infer.
+implementer would otherwise have to infer; traps and ordering constraints included.
 
 **Latitude.** What the implementer decides itself — internal structure, naming, local algorithm
 choices that satisfy the contracts. Everything else is decided by the spec, or asked.
@@ -88,93 +125,59 @@ tests with Testcontainers wherever the step crosses an external dependency.
 **Verification.** The exact command or procedure, and the expected result. Not "it builds" — the tests
 that pass by name, the request and its expected response, the row that appears, the log line.
 
-**Done when.** Observable criteria, as a checklist.
-
-**Notes.** Traps, ordering constraints, anything easy to get wrong here.
-
-**Result.** Single-agent mode, filled in once when done: what was run, what it showed. In multi-agent
-mode the task's report holds it instead.
+**Result.** Filled in once when done: what was run, what it showed — or, where another agent builds the
+step, a link to its report.
 ```
 
 ## Verification is per step and must be real
 
-A step whose verification is "the project compiles" is unverified. Compilation proves syntax. Choose
-the method from software-engineer's `testing.md` ("Choosing the verification method"), strongest
-first; a manual procedure is written precisely enough that someone else would perform it identically,
-and a probe's output goes into the step's result.
+A step whose verification is "the project compiles" is unverified. Choose the method from
+software-engineer's `testing.md` ("Choosing the verification method"), strongest first; a manual
+procedure is written precisely enough that someone else would perform it identically.
 
 State the **expected** result, not just the action. "Run the tests" is an instruction; "all tests pass,
-including the three new ones named X, Y, Z" is a verification.
+including the three new ones named X, Y, Z" is a verification. Include at least one negative case
+wherever the step implements a rule — the invalid input, the absent value, the failure branch.
 
-Include at least one negative case wherever the step implements a rule — the invalid input, the absent
-value, the failure branch. A step verified only on the happy path has verified the case nobody doubted.
+A requirement verified by something other than an automated test — an evaluation, a probe, an exercise,
+a dedicated plan — has a step that runs it, with the passing result stated.
 
 ## The plan index
 
 `plan/README.md`:
 
 ```markdown
-# CH-NNN — Implementation plan
-Status: draft | approved · Version: n · Date: YYYY-MM-DD
-Specs: the living spec files and change deltas this plan builds, by path
+# CH-NNN — Plan
+Status: in progress | done
+Summary: <what this change delivers>
 
-## Read first
-For an implementer starting cold: the product overview, the requirement files this change touches,
-the tech spec files it builds, then this plan. Each step lists its own reading.
+## Parts
+| Part | The user can then… | Capabilities | Status |
+|---|---|---|---|
 
-## Conventions
-What this change adds to the commands and rules in `AGENTS.md` — never a copy of them.
-
-## Progress
-| Step | Title | Depends on | Parallel | Status |
+## Steps
+| Step | Part | Title | Depends on | Status |
 |---|---|---|---|---|
 
 ## Deferred
-Work deliberately out of this plan, and why.
+Work deliberately out of this change, and why.
 
 ## Amendment log
 | Date | Change | Reason |
 |---|---|---|
 ```
 
+A part is `later`, `next`, `briefed`, `building`, `shown` or `accepted YYYY-MM-DD`. A step is `planned`,
+`in progress`, `blocked`, `done YYYY-MM-DD` or `superseded by S-NN` — or, with more than one agent, a
+value from the protocol's "Step status" (`roles.md`). Step ids run on through the whole change and never
+restart per part.
+
 ## Keep it alive
 
-The plan is a working document, not a snapshot.
-
-- **Status lives in one place: the progress table's Status column.** One agent: `planned`,
-  `in progress`, `blocked`, `done YYYY-MM-DD` or `superseded by S-NN`. Multi-agent: the values in
-  the protocol's "Step status" (`multi-agent.md`). Update it as each step moves. An implementer
-  resuming after a break — or a different agent picking it up — sees where things stand from that
-  table alone, without the code or the chat.
-- **Record the result once.** One agent: in the step's *Result* — what ran and what it showed, not just
-  that it ran. Multi-agent: in the coder's report, which the lead's `done` cell confirms. The
-  traceability matrix and the progress table never copy it.
+- **Status lives in one place: these two tables.** Whoever resumes after a break sees where things stand
+  from them alone, without the code or the chat.
+- **Record a result once**, in the step or its report. The matrix and the tables never copy it.
 - **When a step turns out wrong, amend the plan and log it.** Never silently do something different; the
   next reader will trust the document.
-- **If implementation reveals the tech spec is wrong**, stop, say what is wrong, and propose the
-  amendment; with the user's yes, amend the spec, note it in the amendment log, then continue — see
-  "Amending an approved spec" in the skill.
-
-## Done when
-
-- **Every `Must` requirement is implemented by at least one step**, and the matrix shows it. An empty
-  cell against a `Must` is the plan being incomplete, not the matrix being untidy.
-- **Every requirement verified by anything other than an automated test** — an evaluation, a probe, an
-  exercise, a structural check, a dedicated plan — **has a step that runs it**, with the passing
-  result stated. One verified by an automated test is covered by the step that writes the test.
-- Every domain, data and contract file is built by a step, and every flow is exercised by at least one
-  step's verification.
-- Every step has real verification with an expected result, its files in scope and its reading list.
-- No step implements a requirement that does not exist, and none exists for no requirement.
-- Step 1 leaves the project running; no step depends on a later one; no step introduces a decision.
-- An implementer could start at step 1 with only the files and no access to you.
-
-## Then stop and hand off
-
-Run the pre-mortem (`discovery.md`) against the plan and fold its results in. Then state that the plan
-is complete, list the plan index and the specs it builds, and say what an implementing agent should
-read first. Report the matrix coverage — how many `Must` requirements have steps, and any that do not
-— present the `assumed` entries, open questions and proposals, and ask for approval. Do not start
-implementing unless asked — the user may hand this to a different agent, model or tool, and that is the
-point of writing it this way. In multi-agent mode, the lead marks the first step `ready` and hands it to
-the coder only once the user approves the plan and says to start (`multi-agent.md`).
+- **If building reveals the design is wrong**, stop, say what is wrong and propose the amendment — the
+  skill's "Amending an approved spec" — then continue.

@@ -39,11 +39,10 @@ Propose backfilling an ADR when you discover an undocumented decision that matte
 
 ## The ADR template
 
-Plain Markdown, in two sizes of one shape. **The short form** fits most decisions in 20–40 lines. **The
-full form** adds the sections after it, for a decision that is expensive to reverse, architecturally
-significant, or in an area where the project had trouble before — unless the project's practices chose
-the short form. Neither passes about 150 lines. Once a decision is accepted, a confirmation or rule
-added later goes in a dated addendum.
+Plain Markdown, in two sizes of one shape. **The short form** fits most decisions in 20–40 lines.
+**The full form** adds the sections after it, for a decision that is expensive to reverse,
+architecturally significant, or in an area where the project had trouble before. Neither passes about
+150 lines. Once a decision is accepted, a confirmation or rule added later goes in a dated addendum.
 
 ```markdown
 # ADR-NNNN: <the decision, as a short phrase>
@@ -92,8 +91,8 @@ The condition that would reopen this decision.
 
 ## The architecture ADR
 
-The project's first ADR, made at setup and completed by the technical specification — in the full
-form unless the project's practices chose short ADRs. Its Decision section holds:
+The project's first ADR, made once the problem and the key requirements are agreed and before any code.
+It cites the requirements that drove it. Its Decision section holds:
 
 - **the system's shape** — one deployable, a modular monolith or services — and, for services, the
   stated need behind the split;
@@ -104,10 +103,9 @@ form unless the project's practices chose short ADRs. Its Decision section holds
 
 - **where the context list and context map live** in the technical specification.
 
-**Setup decides the shape, and the style of the modules already known** — with none known, the ADR
-has no table yet. The technical specification adds the remaining rows and cells in a dated addendum,
-which the user decides at that gate. How a
-multi-step process is coordinated is recorded with its flow, not here.
+**It decides the shape, and the style of the modules already known** — with none known, it has no table
+yet. Later modules add their rows and cells in a dated addendum, which the user decides with the work
+that needs them. How a multi-step process is coordinated is recorded with its flow, not here.
 
 Name each style by its usual name — Clean, vertical slices, modular monolith, microservices,
 event-driven, or the name an existing codebase's style already has, such as layered — so a reader
@@ -123,8 +121,8 @@ addendum; changing a decided cell is a superseding ADR.
 - **Edit freely while it is proposed. Once decided, never rewrite it** — change only the status and the
   links, or add a dated addendum. A new decision is a new ADR that supersedes the old one, and the old
   one is marked `superseded by`. The rejected reasoning is what stops the same debate recurring.
-- **One decision per ADR.** Numbers are sequential and never reused; one writer allocates them — the
-  lead agent, in a multi-agent project — so parallel work cannot collide.
+- **One decision per ADR.** Numbers are sequential and never reused; one writer allocates them, so
+  parallel work cannot collide.
 - **Reference, never copy.** A tech spec states the choice in one line and links the ADR; the
   rationale lives only in the ADR.
 
