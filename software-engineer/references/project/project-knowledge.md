@@ -168,10 +168,13 @@ came from, and refresh it when the skill changes.
 Status: current · Distilled from: software-engineer, YYYY-MM-DD
 Summary: The rules every agent follows on this project, whatever tool it runs in.
 
-## Non-negotiables            ask instead of guessing; no silent behaviour change; propose, never
-                              smuggle; security is correctness; confidential data never goes to remote
-                              tools; check the pinned versions; evidence before assertions; the
-                              project's own rules bind; risk lists are a floor, not a fence
+## Non-negotiables            ask instead of guessing; no silent behaviour change; finish the whole ask
+                              and propose the rest; security is correctness; confidential data never
+                              goes to remote tools; check the pinned versions; evidence before
+                              assertions; the project's own rules bind; risk lists are a floor, not a
+                              fence
+## Solving a problem           the eight steps, in proportion; real alternatives; the merge check; what the
+                              user decides and what the agent decides and lists
 ## Design                      dependency rule; SOLID, DRY and KISS/YAGNI decide, others only inform;
                               the simpler design winning; over-engineering counts as a defect; rich domain
                               entities and what stays plain; the rules of the architecture styles

@@ -23,7 +23,7 @@ decisions go to `docs/adr/`.
 - Foundation and parts
 - The files
 - Step 1 — Ask the technical questions, now
-- Step 2 — Choose the architecture and the stack, with the user
+- Step 2 — Design the solution, with the user
 - Step 3 — Detail the foundation
 - The skeleton
 - Step 4 — Domain model
@@ -82,40 +82,21 @@ last; whether any part must scale or deploy separately; the project's own techni
 versions, runtime and tools, git — and, if not yet said, how many agents will work on it and in which
 roles (`roles.md`).
 
-## Step 2 — Choose the architecture and the stack, with the user
+## Step 2 — Design the solution, with the user
 
-Neither is assumed, and neither is inherited from whatever you saw last. Start from the key
-requirements: every choice cites the ids that drove it. If nothing in the requirements drove a choice,
-it was made on preference, and saying so honestly is better than dressing it up.
+**How: software-engineer's `solution-design.md`.** The approved outline is its first step; carry on
+from "Analyze it" to "Agree on it with the user", at the foundation's level of detail. Its **pieces**
+are units of the design; a **part** is a slice of the product the user can try, and usually crosses
+several pieces. What this stage adds:
 
-Bring the user a recommendation with reasons and real alternatives — researched, not remembered
-(`discovery.md`, "Research").
+- **The capabilities are the needs to cover**, and the key requirements are the list every choice is
+  judged by: each choice cites the ids that drove it.
+- **Name the modules the capabilities point to**; a capability is not automatically one.
+- **Solve every piece far enough to know the whole will hold**, and completely the ones that could
+  change the others. The rest of each piece is designed with its part.
 
-**The architecture:**
-
-- **The shape — the lightest one the stated scale needs**: one deployable, a modular monolith, or
-  services. When each fits is in software-engineer's `references/architecture/` — `modular-monolith.md`
-  and `microservices.md`; services only for a stated need.
-- **The internal style, per module** — Clean or vertical slices, chosen from each style's "When it
-  fits" (`clean.md`, `vertical-slice.md`) and the module's classification (`ddd-strategic.md`
-  "Subdomains"). Name the modules the capabilities point to; a capability is not automatically one.
-- **Never heavier than the requirements ask**: every layer is paid for by every later change.
-
-**The stack** — what to weigh:
-
-- **Fit to the problem and the architecture.** Heavy concurrency, heavy data, heavy UI, scheduled
-  batch, real-time — these point different ways.
-- **The volume the outline states.** Do not choose for a scale nobody stated.
-- **Obligatory integrations.** An SDK that exists for one ecosystem and not another decides more than
-  taste does.
-- **Where it runs**, and what already exists there.
-- **Persistence shape.** Relational, document, key-value, search, time-series, or several — driven by
-  the access patterns, not by preference.
-- **Lifespan, support horizon and licences.** How long the system lives, how long each pinned version
-  is supported, and each licence.
-
-Record each significant choice as an ADR (software-engineer `decision-records.md`) with status
-`proposed`; the user decides them with the foundation. The architecture ADR is the first
+Record each significant choice, with its sources, as an ADR (software-engineer `decision-records.md`)
+with status `proposed`; the user decides them with the foundation. The architecture ADR is the first
 (`decision-records.md`, "The architecture ADR"). Then summarize the stack in `stack.md`:
 
 ```markdown
@@ -173,15 +154,16 @@ In `architecture.md`, at the level the foundation column above gives:
 - **Architecture tests** that enforce the above, where there is a boundary worth enforcing — recorded
   as the architecture ADR's *Confirmation*, and built with the skeleton.
 
-Then check it: does every key requirement have the thing that will meet it, does anything depend in a
+Then check it as one system (software-engineer `solution-design.md`, "Merge the pieces into one
+solution"): does every key requirement have the thing that will meet it, does anything depend in a
 forbidden direction, and does the design show any of the style's signs of drift (software-engineer
 `references/architecture/`, the style's own file)? Run the pre-mortem (`discovery.md`), and write the
 proposed order of the parts into the plan index (`plan.md`, "Cut the work into parts").
 
-**Then stop.** Present the architecture, the stack and the main data model in the conversation, each
-with the requirement behind it and the alternative you rejected, the order of the parts, and what you
-assumed. Get the user's decision before any code, and record it: the ADRs become `accepted` and the
-files `approved`, with the date. When a part later contradicts the foundation, stop and propose a
+**Then stop.** Present the architecture, the stack, the main data model and the order of the parts as
+`solution-design.md`, "Agree on it with the user", says, each decision with the requirement behind it.
+Get the user's decision before any code, and record it: the ADRs become `accepted` and the files
+`approved`, with the date. When a part later contradicts the foundation, stop and propose a
 superseding ADR.
 
 ## The skeleton

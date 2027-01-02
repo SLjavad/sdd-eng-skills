@@ -1,8 +1,8 @@
 # Current, idiomatic, efficient code
 
 Your knowledge of every stack is a snapshot, and code written from memory is written for the version
-you remember. This file is how you close that gap for whatever stack the project uses; the stack
-itself is chosen in the tech spec, not here.
+you remember. This file is how you close that gap for whatever stack the project uses; how to choose
+the stack is in `solution-design.md`, "Choose the stack".
 
 ## Contents
 - Know the versions before writing code

@@ -19,10 +19,9 @@ Discovery opens the project and runs again, small, at the start of every part.
 Start from what the user said and what the repository holds, and work out, in business terms only, what
 `product-spec.md` asks for: the problem, the users, the outcome, the scope and the expensive questions.
 
-**Then play it back in the conversation**: a few sentences in your own words, marking what you inferred.
-A playback catches the misunderstanding no single question would, because it shows the whole picture you
-are about to build on. Once corrected, it becomes the first lines of the product overview — there is no
-separate file for it.
+**How: software-engineer's `solution-design.md`, "Understand the problem"** — the problem behind the
+request, one real example, and a playback before going on. Once corrected, the playback becomes the
+first lines of the product overview; there is no separate file for it.
 
 **Technology waits.** Ask nothing technical before the outline is approved. When the user brings up a
 technical wish — a language, a cloud, a database — write it in the register as `deferred` until the
@@ -87,8 +86,6 @@ Applied to: <FR-/ADR-/file>
 
 ## Techniques that surface what nobody said
 
-- **Ask for the worked example.** "Show me one real order, with its numbers" exposes rounding, time
-  zones and edge cases faster than any abstract question.
 - **Example mapping**, when detailing a part: rules become requirements, concrete examples become
   acceptance criteria, and unanswered points become questions. Many questions means the part is not
   ready; many rules means it is too big and should split.

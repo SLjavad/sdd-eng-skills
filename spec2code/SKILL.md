@@ -13,7 +13,8 @@ What is written is a **cook book**: complete enough, for the part being built, t
 on a different model, in a different tool, with none of the conversation — can implement it correctly,
 and split finely enough that it loads only the pages its task needs. Exact where an implementer would
 otherwise guess wrong, silent where the code can decide. This skill builds on `software-engineer`,
-which applies throughout; load both. Use the project's own refactoring or cleanup skill when one exists.
+which applies throughout; load both. That skill is how to think and solve; this one is how to agree on
+it, record it and deliver it. Use the project's own refactoring or cleanup skill when one exists.
 
 ## The flow
 
@@ -89,10 +90,10 @@ Read the files for the current stage, not all of them; where a row names section
 | Stage | Read |
 |---|---|
 | Small track | `references/small-track.md` only |
-| 1 — Business outline | `references/discovery.md`, `references/product-spec.md`, `references/requirements.md` ("At the outline, and with each part"), and `references/setup.md` for the project's files |
-| 2 — Technical foundation | `references/tech-spec-structure.md`; `references/tech-spec-behaviour.md` ("Cross-cutting concerns", "Performance, and how every NFR is met", "Security"); `references/plan.md` ("Cut the work into parts"); `../software-engineer/references/project/decision-records.md` for ADRs; `../software-engineer/references/principles/modern-practices.md` for the stack playbook; `../software-engineer/references/quality/security.md`; the style files under `../software-engineer/references/architecture/` it names |
+| 1 — Business outline | `references/discovery.md`, `../software-engineer/references/principles/solution-design.md` ("Understand the problem" only), `references/product-spec.md`, `references/requirements.md` ("At the outline, and with each part"), and `references/setup.md` for the project's files |
+| 2 — Technical foundation | `references/tech-spec-structure.md`; `../software-engineer/references/principles/solution-design.md`; `references/tech-spec-behaviour.md` ("Cross-cutting concerns", "Performance, and how every NFR is met", "Security"); `references/plan.md` ("Cut the work into parts"); `../software-engineer/references/project/decision-records.md` for ADRs; `../software-engineer/references/principles/modern-practices.md` for the stack playbook; `../software-engineer/references/quality/security.md`; the style files under `../software-engineer/references/architecture/` it names |
 | 3 — Skeleton | `references/tech-spec-structure.md` ("The skeleton"), `references/plan.md` ("Step template"), plus `software-engineer` |
-| 4 — A part: detail and design | `references/plan.md`, `references/requirements.md`, `references/product-spec.md` ("The expensive questions", "What each part adds"), then the sections of `references/tech-spec-structure.md` and `references/tech-spec-behaviour.md` the part needs |
+| 4 — A part: detail and design | `references/plan.md`, `references/requirements.md`, `references/product-spec.md` ("The expensive questions", "What each part adds"), `../software-engineer/references/principles/solution-design.md` ("Solve every piece", "Merge the pieces into one solution"), then the sections of `references/tech-spec-structure.md` and `references/tech-spec-behaviour.md` the part needs |
 | 4 — A part: build | the plan step and the files it lists, plus `software-engineer` |
 | 4 — A part: review | `references/review.md`, `../software-engineer/references/quality/review.md`, `../software-engineer/references/quality/security.md`, `../software-engineer/references/quality/testing.md` |
 | 5 — Close, and any later change | `references/changes.md` |
@@ -160,7 +161,8 @@ you something.
 ## Where the user decides
 
 Present every stop as a short summary in the conversation that the user can answer without opening a
-file, with links to the files for whoever wants the detail.
+file, with links to the files for whoever wants the detail. A stop is a discussion, not a form to sign:
+software-engineer's "Two engineers at one table".
 
 - **The business outline** — what is being built, for whom and why, with the expensive questions
   answered (`product-spec.md`, "Then stop").

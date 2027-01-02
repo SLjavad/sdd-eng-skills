@@ -34,8 +34,8 @@ these lenses too, after checking the code against the spec.
 
 ## Lens: correctness
 
-The rules and algorithms against their worked examples, the edge cases, and every failure branch
-reachable and handled the way the spec says.
+First, whether it solves the problem it was made for. Then the rules and algorithms against their worked
+examples, the edge cases, and every failure branch reachable and handled the way the spec says.
 
 ## Lens: design principles
 

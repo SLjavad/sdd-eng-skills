@@ -1,7 +1,8 @@
 # Design
 
-How to shape a change so it is correct, testable, and hard to get silently wrong. Read before
-designing anything beyond a local change, and before reviewing a design.
+How to design each piece of the solution so it is correct, testable, and hard to get silently wrong.
+What the pieces are, and how they become one system, is in `solution-design.md`. Read before designing
+anything beyond a local change, and before reviewing a design.
 
 Design by the principles that decide, in `SKILL.md`; any other may inform a design, never override them
 or add abstraction on its own. SOLID is below, as decisions with the signals a review looks for; DRY

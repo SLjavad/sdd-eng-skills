@@ -30,8 +30,13 @@ Then start a new session in your agent tool and ask which skills it has: `softwa
 
 ## What you get
 
-### `software-engineer` — the baseline for every code task
+### `software-engineer` — solve the problem, then build it
 
+- **Solves problems, not only tickets**: it finds the problem behind the request, breaks it down, solves
+  every piece and merges them into one solution — architecture, modules, data, contracts and flows. From
+  scratch or in an existing project.
+- **Thinks with you, like a second engineer**: it brings real options and its own recommendation, tells
+  you when it sees a problem in your idea, and you decide.
 - **Asks instead of guessing**, and brings ideas as proposals — nothing outside the task is built
   without your yes.
 - **Designs simply**: the project's own rules, then SOLID, DRY and KISS/YAGNI; rich domain entities;
@@ -78,6 +83,7 @@ There are no commands to learn. Say what you want; most tools load the right ski
 | You want to… | Say, for example | What happens |
 |---|---|---|
 | Work on code | *"The checkout total is wrong when a coupon is used. Find out why."* | `software-engineer` applies: it reads the project, asks if something is unclear, fixes the cause, tests it and reports what it checked |
+| Find a solution | *"Our monthly report takes an hour and people keep re-running it. What should we do?"* | It looks for the real problem and the numbers, compares real options, recommends one, and builds it after your yes |
 | Start a project or a major feature | *"Use spec2code: I want a booking system for a small clinic."* | It asks about the problem first, never the technology. You approve the outline, then the foundation, then answer one message per part |
 | Get a small tool | *"I need a script that merges these CSV files."* | A short summary of what it understood, your yes, then the tool |
 | Change a project that has specs | *"Let patients move a booking themselves."* | A small change updates the spec and the code together. A larger one gets its own change folder and the same flow, smaller |
